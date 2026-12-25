@@ -1,5 +1,7 @@
 # Isometric sublattices of prime index and the index-two hierarchy
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25627436.svg)](https://doi.org/10.5281/zenodo.25627436)
+
 **bigjokker · Computer-assisted research preprint · Version 1.0.0 · 25 December 2026**
 
 [Read the paper](paper.pdf) · [Check the results](VERIFY.md) · [TeX source](paper.tex) · [Licenses](LICENSE.md) · [Cite this edition](CITATION.cff)
