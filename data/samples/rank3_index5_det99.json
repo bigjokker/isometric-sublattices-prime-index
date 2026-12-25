@@ -1,0 +1,44 @@
+{
+ "name": "rank3_index5_det99",
+ "kind": "sublattices_mod_k",
+ "note": "least integral ternary failure at index 5",
+ "G": [
+  [
+   3,
+   0,
+   1
+  ],
+  [
+   0,
+   6,
+   -1
+  ],
+  [
+   1,
+   -1,
+   6
+  ]
+ ],
+ "k": 5,
+ "rows": [
+  [
+   1,
+   4,
+   2
+  ],
+  [
+   1,
+   4,
+   4
+  ]
+ ],
+ "expect": {
+  "det_G": "99",
+  "index_K1": "5",
+  "index_K2": "5",
+  "distinct": true,
+  "aut_G": 2,
+  "iso_K1_to_K2": 2,
+  "conjugate_under_Aut": false
+ }
+}

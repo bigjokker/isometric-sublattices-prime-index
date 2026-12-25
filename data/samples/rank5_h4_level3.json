@@ -1,0 +1,109 @@
+{
+ "G": [
+  [
+   16,
+   4,
+   10,
+   10,
+   0
+  ],
+  [
+   4,
+   4,
+   1,
+   4,
+   -1
+  ],
+  [
+   10,
+   1,
+   14,
+   2,
+   4
+  ],
+  [
+   10,
+   4,
+   2,
+   14,
+   -4
+  ],
+  [
+   0,
+   -1,
+   4,
+   -4,
+   4
+  ]
+ ],
+ "a": [
+  1,
+  0,
+  0,
+  0,
+  0
+ ],
+ "aut": [
+  "P",
+  "C"
+ ],
+ "b": [
+  0,
+  1,
+  0,
+  1,
+  0
+ ],
+ "expect": {
+  "aut_C": 2,
+  "aut_P": 2,
+  "det_P": "2352",
+  "exchanges": 0,
+  "fixing_I": 0,
+  "iso_C_to_F": 2,
+  "level": "L3",
+  "valid_label": true,
+  "witness_fixes_I": false,
+  "witness_is_isometry_C_to_F": true
+ },
+ "kind": "pair",
+ "name": "rank5_h4_level3",
+ "note": "Rank-five family G_h at h = 4 (Level 3); witness = N^-1 T N in parent coordinates.",
+ "witness": [
+  [
+   -1,
+   "-1/2",
+   -1,
+   "1/2",
+   "-1/2"
+  ],
+  [
+   2,
+   0,
+   1,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   -1,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   -1,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ ]
+}

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the paper below when using its results or its verification programs."
+title: "Isometric sublattices of prime index and the index-two hierarchy"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: "2026-12-25"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Two sublattices of prime index p in a lattice can be isometric although no automorphism of the lattice carries one onto the other. The largest rank in which this never happens, for every positive definite real metric, is 4, 3, 2 and 1 for p = 2, 3, 5 and every p >= 7. For integral lattices of the first failing rank, the least determinants for p = 2, 3, 5 and 7 are 400, 133, 99 and 171 respectively, each with one unordered failure class up to ambient isometry. At index two the paper gives a four-level hierarchy of pairs with equal theta series whose intersection has index two in each lattice. In rank four Level 3 does not occur, Level 2 is the Eisenstein mechanism and Level 4 the nonisometric marked Conway-Sloane and 105 pairs. In rank five Level 3 first occurs at determinant 400. The proofs are computer-assisted. Standard-library Python programs regenerate the finite computations and optionally replay two published archives supplied by the reader. The code is under MIT and the paper, guides, data and expected output under CC BY 4.0. The author used AI assistance. There is no independent human referee report."
+keywords:
+  - "lattices"
+  - "sublattices of prime index"
+  - "theta series"
+  - "isospectral lattices"
+  - "Kneser neighbours"
+  - "computer-assisted proof"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "bigjokker"
+  title: "Isometric sublattices of prime index and the index-two hierarchy"
+  year: 2026
+  version: "1.0.0"
+  notes: "Computer-assisted research preprint, version 1.0.0 with verification programs, 25 December 2026."

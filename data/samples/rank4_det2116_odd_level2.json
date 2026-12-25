@@ -1,0 +1,58 @@
+{
+ "G": [
+  [
+   8,
+   -2,
+   -2,
+   0
+  ],
+  [
+   -2,
+   5,
+   -3,
+   7
+  ],
+  [
+   -2,
+   -3,
+   16,
+   -8
+  ],
+  [
+   0,
+   7,
+   -8,
+   16
+  ]
+ ],
+ "a": [
+  1,
+  0,
+  1,
+  0
+ ],
+ "aut": [
+  "P",
+  "I"
+ ],
+ "b": [
+  0,
+  1,
+  0,
+  0
+ ],
+ "coset_cap": 40,
+ "expect": {
+  "aut_I": 12,
+  "aut_P": 2,
+  "det_P": "2116",
+  "exchanges": 0,
+  "fixing_I": 2,
+  "iso_C_to_F": 2,
+  "level": "L2",
+  "signed_shells_zero_through_cap": true
+ },
+ "kind": "pair",
+ "name": "rank4_det2116_odd_level2",
+ "note": "Least determinant of a Level 2 zero on an odd integral rank-four parent (det 2116)."
+}

@@ -1,0 +1,43 @@
+{
+ "G": [
+  [
+   3,
+   0,
+   1
+  ],
+  [
+   0,
+   6,
+   -1
+  ],
+  [
+   1,
+   -1,
+   6
+  ]
+ ],
+ "expect": {
+  "aut_G": 2,
+  "conjugate_under_Aut": false,
+  "det_G": "99",
+  "distinct": true,
+  "index_K1": "5",
+  "index_K2": "5"
+ },
+ "k": 5,
+ "kind": "sublattices_mod_k",
+ "name": "rank3_index5_det99",
+ "note": "Ternary lattice of determinant 99 with two isometric nonconjugate index-5 sublattices.",
+ "rows": [
+  [
+   1,
+   4,
+   2
+  ],
+  [
+   1,
+   4,
+   4
+  ]
+ ]
+}

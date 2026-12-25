@@ -1,0 +1,54 @@
+{
+ "G": [
+  [
+   3,
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   5,
+   -1,
+   2
+  ],
+  [
+   1,
+   -1,
+   4,
+   -1
+  ],
+  [
+   0,
+   2,
+   -1,
+   7
+  ]
+ ],
+ "a": [
+  1,
+  0,
+  0,
+  1
+ ],
+ "aut": [
+  "P"
+ ],
+ "b": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "coset_cap": 30,
+ "expect": {
+  "aut_P": 2,
+  "det_P": "280",
+  "iso_C_to_F": 0,
+  "level": "nonisometric",
+  "signed_shells_zero_through_cap": true
+ },
+ "kind": "pair",
+ "name": "rank4_det280_level4",
+ "note": "Conway-Sloane (1,4,7,10) at determinant 280: members nonisometric (Level 4)."
+}

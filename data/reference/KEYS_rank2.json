@@ -1,0 +1,64 @@
+{
+ "digest_rule": "sha256 of json.dumps(sorted list of Hermite keys, each a list of integer rows)",
+ "how": "prefiltered = unpruned global enumeration = frozen baseline lattice lists, key for key",
+ "rank": 2,
+ "rows": [
+  {
+   "N": 1,
+   "count": 1,
+   "keys_sha256": "2772b849c6b2f1a75d1d2c9b8fb34af9ed690999e1e5f72c5b79f806cbf51a53",
+   "row": "x^2+3x+4 | classes 0"
+  },
+  {
+   "N": 2,
+   "count": 3,
+   "keys_sha256": "12ad5bec127e2727f07ef685a6f2dcb008464be9cb378a07779464cce821c864",
+   "row": "x^2+2x+4 | classes 0"
+  },
+  {
+   "N": 1,
+   "count": 1,
+   "keys_sha256": "2772b849c6b2f1a75d1d2c9b8fb34af9ed690999e1e5f72c5b79f806cbf51a53",
+   "row": "x^2+1x+4 | classes 0"
+  },
+  {
+   "N": 1,
+   "count": 1,
+   "keys_sha256": "2772b849c6b2f1a75d1d2c9b8fb34af9ed690999e1e5f72c5b79f806cbf51a53",
+   "row": "x^2+1x+4 | classes 1"
+  },
+  {
+   "N": 2,
+   "count": 2,
+   "keys_sha256": "566c7ffe4487d4b790c72303c1dabb330c180f099890e0871a3f91531655a0e8",
+   "row": "x^2+4 | classes 0"
+  },
+  {
+   "N": 1,
+   "count": 1,
+   "keys_sha256": "2772b849c6b2f1a75d1d2c9b8fb34af9ed690999e1e5f72c5b79f806cbf51a53",
+   "row": "x^2-1x+4 | classes 0"
+  },
+  {
+   "N": 1,
+   "count": 1,
+   "keys_sha256": "2772b849c6b2f1a75d1d2c9b8fb34af9ed690999e1e5f72c5b79f806cbf51a53",
+   "row": "x^2-1x+4 | classes 1"
+  },
+  {
+   "N": 2,
+   "count": 3,
+   "keys_sha256": "12ad5bec127e2727f07ef685a6f2dcb008464be9cb378a07779464cce821c864",
+   "row": "x^2-2x+4 | classes 0"
+  },
+  {
+   "N": 1,
+   "count": 1,
+   "keys_sha256": "2772b849c6b2f1a75d1d2c9b8fb34af9ed690999e1e5f72c5b79f806cbf51a53",
+   "row": "x^2-3x+4 | classes 0"
+  }
+ ],
+ "source_file": "KEYS_rank2.json",
+ "source_sha256": "ae92e8e5cf3befd455fda826b0d17c66ff0d2e8784e9d0bbbcc31cf742e04c8e",
+ "total": 14
+}

@@ -1,0 +1,1458 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={bigjokker},pdftitle={Isometric sublattices of prime index and the index-two hierarchy},
+ pdfsubject={Computer-assisted research preprint, version 1.0.0},bookmarksnumbered=true}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\dep}[1]{\textup{[#1]}}
+\newcommand{\cond}[1]{\textup{\{conditional: #1\}}}
+
+\title{Isometric sublattices of prime index\\ and the index-two hierarchy}
+\author{bigjokker}
+\date{Computer-assisted research preprint, version 1.0.0\\25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If two sublattices of prime index $p$ in a lattice $M$ are isometric, must an automorphism of $M$ carry one onto the other?
+We prove that the largest rank in which the answer is always yes, for every positive definite real metric, is
+$4$ for $p=2$, $3$ for $p=3$, $2$ for $p=5$ and $1$ for each prime $p\ge7$.
+In the first failing rank, the least determinants of integral $M$ are respectively $400,133,99,171$ for
+$p=2,3,5,7$. At each minimum there is one unordered pair up to isometry of $M$.
+For $p>7$ we give a construction without claiming minimality.
+
+At index two the proof in rank four treats 105 arithmetic types of operators. It also explains a distinction
+for lattices $C,F$ with equal theta series whose intersection has index two in each.
+An isometry can exchange the two lattices (Level~1), preserve their intersection without an exchange being possible
+(Level~2), or exist only with movement of the intersection (Level~3). At Level~4 the lattices are nonisometric.
+In rank four Level~3 is impossible. Level~2 has an Eisenstein description and least integral parent determinant
+1156, or 2116 for odd parents. Using a published computer-assisted classification, we identify Level~4 with
+the nonisometric marked Conway--Sloane and 105 pairs. Its least determinant is 280, rising to 1600 when the
+label has no Conway--Sloane presentation. In rank five Level~3 first occurs at determinant 400, and every
+such pair dualises to Level~2. We give an infinite family and an extension in both parities to every higher rank.
+
+The proofs are computer-assisted. The offline checks use the Python standard library. AI systems assisted
+the author throughout. There is no independent human referee report.
+\end{abstract}
+
+\paragraph{How to read this paper.} Section~\ref{sec:example} gives an example of index seven that can be checked by
+hand in a few minutes. Section~\ref{sec:intro} states all results; the theorems are numbered there and proved in
+Sections~\ref{sec:primes}--\ref{sec:det}. Section~\ref{sec:cert} explains how to run the verification package, and
+Section~\ref{sec:deps} lists, for every theorem, what it rests on: a hand proof, a finite computation of this paper,
+or a cited result. Section~\ref{sec:status} describes the methods, the AI assistance and what is not claimed.
+
+\paragraph{Dependency tags.} A tag in brackets after a statement names what it rests on. \dep{IT} is the rank-four
+relative-index-two classification \cite[Thm.~1.1]{IndexTwo}, a computer-assisted cover of all positive metrics, and
+\dep{CH} is the non-isometry theorem \cite[Thm.~8]{CH}. Tags \dep{C:$\ast$} are finite computations of this paper:
+\dep{C:prime} the binary and ternary tables (Section~\ref{sec:primes}), \dep{C:direct} the direct enumeration of small
+forms, \dep{C:flags} the index-three flag cover, \dep{C:types} the arithmetic table of ranks two to four, \dep{C:H5}
+the rank-five type table, \dep{C:400} the rank-five tuples, \dep{C:5} the rank-five certificates, \dep{C:L2} and
+\dep{C:odd} the Level~2 censuses, \dep{C:105} the exits of the 105 pencil and the
+isometry search over $[-1,7]$, and \dep{C:det} the controls of
+Corollary~\ref{cor:det}. Section~\ref{sec:deps} says how each of them is checked.
+
+\section{An example of index seven}\label{sec:example}
+
+Can two sublattices look identical from inside while no symmetry of their common parent carries one onto the other?
+Give $\Z^2$ the Gram matrix
+\[
+ H=\begin{pmatrix}10&3\\3&18\end{pmatrix},\qquad \det H=171,
+\]
+and consider the two sublattices
+\[
+ K=\{(x,y):x+4y\equiv0\pmod 7\},\qquad K'=\{(x,y):x+5y\equiv0\pmod 7\}.
+\]
+Both have index seven. They are spanned by the columns of
+\[
+ B=\begin{pmatrix}3&-1\\1&2\end{pmatrix},\qquad D=\begin{pmatrix}3&2\\-2&1\end{pmatrix}:
+\]
+both determinants are $7$, the columns of $B$ satisfy $x+4y\equiv0$ and those of $D$ satisfy $x+5y\equiv0$ modulo~7,
+so each column span is a sublattice of index seven inside a sublattice of index seven and therefore equals it. The two
+sublattices differ, since $(3,1)$ lies in $K$ but not in $K'$. Direct multiplication gives
+\[
+ B^{\mathsf T}HB=D^{\mathsf T}HD=\begin{pmatrix}126&21\\21&70\end{pmatrix},
+\]
+so the linear map
+\[
+ T=DB^{-1}=\frac17\begin{pmatrix}4&9\\-5&1\end{pmatrix}
+\]
+preserves $H$ and carries $K$ onto $K'$. No symmetry of $(\Z^2,H)$ does this. Indeed $H[x,y]=10(x+3y/10)^2+171y^2/10$,
+so the only nonzero vectors of norm at most $10$ are $\pm(1,0)$. After composing with $-1$, an automorphism fixes $(1,0)$ and
+sends $(0,1)$ to some $(k,\pm1)$; its inner product with $(1,0)$ must stay $3$, so $10k\pm3=3$. The minus sign has no
+integral solution and the plus sign gives the identity. Hence $\Aut(H)=\{\pm1\}$, and $\pm1$ preserve every
+sublattice.
+
+So $K$ and $K'$ are isometric sublattices of index seven that are not conjugate under the automorphisms of their
+parent: a \emph{failure} in the sense of Definition~\ref{def:failure} below. Theorem~\ref{thm:primemin}(1) says that
+$171$ is the least determinant of an integral binary lattice with a failure of index seven, and that this failure is
+the only one there.
+
+The map $T$ comes from a rotation. Put $U=\left(\begin{smallmatrix}1&-9\\5&4\end{smallmatrix}\right)$. Then
+$\det U=49$, $\operatorname{tr}U=5$, $U^{\mathsf T}HU=49H$ and $7T=\operatorname{adj}U$. Modulo $7$ the matrix
+$\operatorname{adj}U$ has rank one with kernel $K$, and $U$ has rank one with kernel $K'$. Section~\ref{sec:primes}
+shows that every isometry between sublattices of prime index $p$ that moves the parent has this form, with $p\,g$
+and $p\,g^{-1}$ integral of rank one modulo $p$, and that for $p\le5$ every such rotation of a binary form comes with a
+reflection of the form that carries $K$ onto $K'$. That is why seven is the first prime with a failure in rank two.
+
+\section{The question and the answers}\label{sec:intro}
+
+Throughout, lattices are full lattices in a real vector space $V$ with a positive definite form $B$. We write
+$B[x]=B(x,x)$, and $\Aut(M)$ for the orthogonal maps of $V$ preserving $M$. A lattice is \emph{integral} if $B$
+takes integral values on it. No parity or primitivity is assumed unless stated. Three settings are kept apart. The
+threshold $n^*(p)$ of Definition~\ref{def:nstar} concerns every positive definite real metric. The least determinants
+concern integral Gram matrices of the ambient lattice. In rank five at index two we also ask for a member to be
+integral (Theorem~\ref{thm:five}(3)); integrality of the parent does not imply it. For $p=2$ the ambient lattice of a
+failure is a member of such a pair, so Theorem~\ref{thm:primemin}(4) uses this form.
+
+\begin{definition}\label{def:nstar}
+For a prime $p$, $n^*(p)$ is the largest $n$ such that, for every positive definite (real) $B$ on $\R^n$, every
+lattice $M$, and every pair of sublattices $K,K'\subset M$ of index $p$ that are isometric, some $a\in\Aut(M)$ has
+$aK=K'$.
+\end{definition}
+
+A failure persists in higher rank. Let $K,K'\subset M$ be isometric sublattices of index $p$, not conjugate under
+$\Aut(M)$, let $f:K\to K'$ be an isometry and $m_1,\dots,m_n$ a basis of $M$, and adjoin an orthogonal line $\Z e$
+with $\lambda=B[e]>\max_iB[m_i]$ (an integer if $M$ is integral). Then $K\oplus\Z e$ and $K'\oplus\Z e$ are distinct,
+have index $p$ in $M\oplus\Z e$, and $f\oplus1$ carries one onto the other. A vector $m+ke$ with $k\ne0$ has norm
+$B[m]+k^2\lambda\ge\lambda$, so the vectors of $M\oplus\Z e$ of norm less than $\lambda$ lie in $M$, and they span the
+old space $V$ because they include $m_1,\dots,m_n$. Every $a\in\Aut(M\oplus\Z e)$ permutes these vectors, so $aV=V$
+and $aM=M$. If $a(K\oplus\Z e)=K'\oplus\Z e$, intersecting with $V$ gives $aK=K'$, and $a|_V\in\Aut(M)$ would conjugate
+$K$ to $K'$. So a failure in rank $n$ gives one in every rank above $n$, and $n^*(p)$ is one less than the first
+failing rank. In rank one there is a single sublattice of index $p$, so $n^*(p)\ge1$.
+
+\begin{theorem}[prime-index threshold]\label{thm:primes}
+$n^*(2)=4$, $n^*(3)=3$, $n^*(5)=2$, and $n^*(p)=1$ for every prime $p\ge7$.
+\dep{Thm.~\ref{thm:kernel}; C:prime}
+\end{theorem}
+
+\begin{definition}[counting failures]\label{def:failure}
+A \emph{failure at index $p$} is a triple $(M;K,K')$: an integral lattice $M$ and two isometric sublattices
+$K\ne K'$ of index $p$ that are not conjugate under $\Aut(M)$. Two failures $(M;K,K')$ and $(M';L,L')$ are
+\emph{equivalent} if some isometry $M\to M'$ carries the unordered pair $\{K,K'\}$ onto $\{L,L'\}$. In particular
+$(M;K,K')$ and its reciprocal $(M;K',K)$ are one failure, and integral changes of basis of $M$ are isometries.
+\end{definition}
+
+\begin{theorem}[least determinants at the first failing rank]\label{thm:primemin}
+Among integral $M$ of rank $n^*(p)+1$:
+\begin{enumerate}
+\item $p=7$, rank two: the least determinant of a failure is $171$. There is exactly one failure class there,
+$M=\left(\begin{smallmatrix}10&3\\3&18\end{smallmatrix}\right)$ with $K=\ker(1,4)$ and $K'=\ker(1,5)$ modulo~7; the
+isometry $\frac17\operatorname{adj}U=\frac17\left(\begin{smallmatrix}4&9\\-5&1\end{smallmatrix}\right)$ of
+Section~\ref{sec:primes} maps $K$ onto $K'$, and $\frac17U$ maps $K'$ onto $K$.
+\dep{C:prime, C:direct}
+\item $p=5$, rank three: the least determinant is $99$, with exactly one failure class,
+$M=\left(\begin{smallmatrix}3&0&1\\0&6&-1\\1&-1&6\end{smallmatrix}\right)$ with
+$K=\ker(1,4,2)$ and $K'=\ker(1,4,4)$ modulo~5. \dep{C:prime, C:direct}
+\item $p=3$, rank four: the least determinant is $133$, with exactly one failure class, the lattice $H$ of
+\eqref{eq:H133}. \dep{C:flags}
+\item $p=2$, rank five: the least determinant is $400$, with exactly one failure class,
+$M=C$, $K=I$, $K'=g^{-1}I$ for the example of Theorem~\ref{thm:five}(3). \dep{C:H5, C:400}
+\end{enumerate}
+In each case $\Aut(M)=\{\pm1\}$ and there are exactly two isometries $K\to K'$. For $p=2$ there are also exactly two
+isometries $C\to F$ between the members.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{rcccl}
+\toprule
+$p$ & $n^*(p)$ (real metrics) & first failing rank & least integral $\det M$ & failure classes\\
+\midrule
+2 & 4 & 5 & 400 & 1\\
+3 & 3 & 4 & 133 & 1\\
+5 & 2 & 3 & 99 & 1\\
+7 & 1 & 2 & 171 & 1\\
+$>7$ & 1 & 2 & not determined & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second column is the real threshold of Definition~\ref{def:nstar}. The last two columns concern integral Gram
+matrices and count failures as in Definition~\ref{def:failure}: unordered pairs of sublattices up to isometry of
+the ambient lattice.
+
+For $p\ge7$ no least determinant is asserted except at the endpoint $p=7$. The construction proving $n^*(p)=1$ is
+uniform in $p\ge7$ and at $p=7$ it gives the minimal example itself (Section~\ref{sec:primes}); for $p>7$ it does
+not determine the minima. The threshold $n^*(p)$ is a statement about all real metrics; the minima are statements
+about integral Gram matrices only, with no parity or primitivity condition.
+
+\subsection{Index two: members, labels and levels}
+
+For index two the question has an equivalent form about pairs of lattices with equal theta series. This form is how
+it arose.
+
+\begin{definition}[members, in original parent coordinates]\label{def:members}
+Let $L=\Z^n$ carry a positive definite Gram matrix $G$. A \emph{label} is a pair $(a,b)$ of nonzero vectors
+of $\F_2^n$ with $b^ta\equiv0\pmod2$; $a$ is a vector and $b$ a covector. Put $I=\{x\in L:b^tx\equiv0\}$, choose
+$t$ with $b^tt\equiv1$, and set
+\[
+ C=I+\Z\,\tfrac a2,\qquad F=I+\Z\bigl(\tfrac a2+t\bigr),\qquad S=C+F .
+\]
+Then $S/I\cong(\Z/2)^2$ has exactly three intermediate lattices: $C$, $F$ and the parent $P=L$.
+\end{definition}
+
+The unordered pair $\{C,F\}$ depends only on $(a\bmod2,b)$. Up to sign, the signed series
+$\Theta_G[a,b]=\sum_{x\in L}(-1)^{b^tx}q^{G[x+a/2]}$ equals $\theta_C-\theta_F$ \cite[\S1]{FollowUp}. Under $x=Vx'$ the
+data change by $G'=V^tGV$, $a'=V^{-1}a$, $b'=V^tb\pmod2$. So the return rule is $a=Va'$, $b=V^{-t}b'$: $a$ transforms as
+a vector and $b$ as a covector.
+
+\begin{lemma}[every pair is a labelled pair]\label{lem:labels}
+Let $C,F$ be full lattices in $V$ with $I=C\cap F$ of index two in each, and put $S=C+F$. Then $S/I\cong(\Z/2)^2$,
+and the lattices strictly between $I$ and $S$ are $C$, $F$ and one further lattice $P$, the \emph{parent}. In a basis
+of $P$, so that $P=\Z^n$ with a Gram matrix $G$, there is a label $(a,b)$ with
+\[
+ I=\{x\in\Z^n:b^{\mathsf T}x\equiv0\},\qquad C=I+\Z\tfrac a2,\qquad F=I+\Z\bigl(\tfrac a2+t\bigr)
+\]
+for any $t\in\Z^n$ with $b^{\mathsf T}t\equiv1$. The class of $b$ modulo two is determined by $I$, and the class of $a$
+modulo two by the unordered pair $\{C,F\}$. Conversely every label gives such a pair, with parent $\Z^n$.
+\end{lemma}
+
+\begin{proof}
+The quotients $S/C\cong F/I$ and $C/I$ have order two, so $[S:I]=4$. Twice an element of $C$ or of $F$ lies in $I$,
+so $2S\subset I$ and $S/I$ is elementary abelian of order four. It has exactly three subgroups of order two, which
+correspond to $C$, $F$ and a third lattice $P$; any two of the three intersect in $I$. A sublattice of index two in
+$\Z^n$ is the kernel of a nonzero linear form modulo two, which gives $b$. Choose $c\in C\setminus I$ and put $a=2c$.
+Then $a\in 2S\subset I\subset\Z^n$, $b^{\mathsf T}a\equiv0$, and $a\notin2\Z^n$ because $c\notin P$. So
+$C=I+\Z c=I+\Z a/2$. For $t\in P\setminus I$ the vector $c+t$ lies in $S$ but neither in $C$ nor in $P$, hence in
+$F\setminus I$, and $F=I+\Z(a/2+t)$. Replacing $a$ by $a+2y$ with $y\in\Z^n$ keeps $C$ when $y\in I$ and turns $C$
+into $F$ when $y\notin I$; so the class of $a$ modulo two determines exactly the pair $\{C,F\}$. The converse is the
+same computation read backwards.
+\end{proof}
+
+So a label records an \emph{unordered} pair. The signed series depends on the lift of $a$ only through a sign,
+$\Theta_G[a+2y,b]=(-1)^{b^{\mathsf T}y}\Theta_G[a,b]$: a lift with $y\notin I$ interchanges $C$ and $F$ and changes the
+sign, and $-a$ gives the same series. An ordered pair $(C,F)$ is a label together with the choice of
+the lift $a/2$ modulo $I$. Two labelled parents $(G;a,b)$ and $(G';a',b')$ are \emph{marked isometric} if some
+$V\in GL_n(\Z)$ has $G'=V^{\mathsf T}GV$, $a\equiv Va'$ and $b'\equiv V^{\mathsf T}b$ modulo two; then $V$ carries
+$I'$, $\{C',F'\}$, $S'$ and $P'$ onto $I$, $\{C,F\}$, $S$ and $P$. The statements below about labels on integral
+parents are statements up to marked isometry, and they concern the original parent $P$: a map of the members may
+move $P$ to another lattice between $I$ and $S$.
+
+\begin{definition}[levels]\label{def:levels}
+Assume $\theta_C=\theta_F$. A \emph{forward map} is an isometry $g$ of $V$ with $gC=F$. An \emph{exchange} is a forward
+map with $gF=C$; it preserves $S$ and $I$.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Level & Explanation\\
+\midrule
+1 & an exchange exists (a symmetry witness)\\
+2 & a forward map preserving $I$ exists, but no exchange\\
+3 & forward maps exist, but every one of them moves $I$\\
+4 & $C$ and $F$ are not isometric\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definition}
+
+Ranks one to three are always Level~1 \cite[Thms.~3 and~4]{LowRank}; for isometric members this also follows from the table in
+Section~\ref{sec:kernel}. In rank four, Level~2 occurs at determinant
+23{,}716 \cite[\S2]{Archive23716} (see also \cite[Ex.~2.4]{IndexTwo}) and 1156, and Level~4 at 280 and 1729 \cite{FollowUp}.
+
+\paragraph{The four levels at a glance.} Each pair with equal theta series answers three questions in turn:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+question about the pair $(C,F)$ & if no & if yes\\
+\midrule
+Are $C$ and $F$ isometric? & Level~4 & ask the next question\\
+Does some isometry $C\to F$ map $I$ onto $I$? & Level~3 & ask the next question\\
+Does some isometry $C\to F$ map $F$ onto $C$ as well? & Level~2 & Level~1\\
+\bottomrule
+\end{tabular}
+\end{center}
+An isometry of the third row preserves $I$ and $S$, and it fixes $P$ because it interchanges the other two lattices
+between them; it is an automorphism of the parent exchanging the members. At Level~2 the members are isometric by
+maps that fix $I$, but none of these maps is induced by a symmetry of the parent.
+
+\paragraph{A member map that no parent symmetry induces.} Take the parent $P=\Z^4$ with the Gram matrix
+\[
+ G_{1156}=\begin{pmatrix}4&-2&1&-2\\-2&8&2&-2\\1&2&6&-4\\-2&-2&-4&12\end{pmatrix}
+\]
+(the matrix of \eqref{eq:G1156} in Section~\ref{sec:l2}) and the label $a=0101$, $b=1010$. So $I=\{x:x_1+x_3\equiv0\}$, $t=e_1$,
+$C=I+\Z\tfrac12(0,1,0,1)$ and $F=I+\Z\tfrac12(2,1,0,1)$, and $\det P=\det C=\det F=1156$. The rational map
+\[
+ h=\frac12\begin{pmatrix}0&-2&0&-2\\1&-2&-1&0\\0&2&0&-2\\1&0&1&-2\end{pmatrix}
+\]
+satisfies $h^{\mathsf T}G_{1156}h=G_{1156}$ and $h^2+h+1=0$. It maps $I$ onto $I$, and it maps $C$ onto $F$, $F$
+onto $P$ and $P$ onto $C$. A complete enumeration shows that $h$ and $-h$ are the only isometries $C\to F$, and
+$\Aut(P)=\{\pm1\}$. Since $\pm1$ maps $C$ to itself, no automorphism of the parent interchanges the members: the label
+is Level~2, and $h$ is a member isometry that no symmetry of the parent induces. Theorem~\ref{thm:min}(1) says that
+$1156$ is the least determinant of a Level~2 label on an integral rank-four parent.
+
+\paragraph{Which combinations occur.} Consider three properties of a pair: an exchange exists; a forward map
+preserving $I$ exists; a forward map moving $I$ exists. An exchange is itself a forward map preserving $I$, so the
+first property implies the second. Table~\ref{tab:three}
+lists the combinations we have observed, each with an example decided by complete enumeration of all isometries
+$C\to F$. The combination of a forward map moving $I$ with one fixing $I$ but no exchange was not decided.
+
+\paragraph{Two kinds of maps.} $\Aut(M)$ acts on the sublattices of one lattice $M$. Member maps are isometries
+between two different lattices $C\ne F$. The two problems are linked, for every $n$, as follows.
+
+\begin{theorem}[kernel conjugacy, both directions]\label{thm:conj}
+The following are equivalent.
+\begin{enumerate}
+\item[(P$_n$)] For full lattices $C\cong F$ in $\R^n$ with $I=C\cap F$ of index two in each, some isometry $C\to F$
+maps $I$ onto $I$.
+\item[(Q$_n$)] For every full lattice $M\subset\R^n$, any two isometric sublattices of index two in $M$ are
+conjugate under $\Aut(M)$.
+\end{enumerate}
+So $n^*(2)$ is the largest $n$ with (P$_n$).
+\end{theorem}
+
+\begin{proof}
+(P$_n\Rightarrow$Q$_n$). Let $f:K\to K'$ be an isometry, extended linearly. If $fM=M$ we are done. Otherwise $M\ne fM$
+both contain $K'$ with index two, so $M\cap fM=K'$. (P$_n$) gives an isometry $h:M\to fM$ with $hK'=K'$. Then
+$h^{-1}f\in\Aut(M)$ and $h^{-1}fK=K'$. (Q$_n\Rightarrow$P$_n$). For $f:C\to F$, the lattices $I$ and $f^{-1}I$ are
+isometric of index two in $C$. If $c\in\Aut(C)$ has $cI=f^{-1}I$, then $fc$ maps $I$ onto $I$.
+\end{proof}
+
+\subsection{Results at index two}
+
+\begin{theorem}[kernel theorem, rank four]\label{thm:kernel}
+Let $C,F$ be full lattices in a positive definite (real) four-space with $I=C\cap F$ of index two in each, and let
+$P$ be the third intermediate lattice of $I\subset C+F$. If $C\cong F$, then one of the following holds.
+\begin{enumerate}
+\item An isometry exchanges $C$ and $F$.
+\item There is an isometry $g$ satisfying the operator identity $g^2+g+1=0$ on the whole space, with $gC=F$,
+$gF=P$, $gP=C$.
+\end{enumerate}
+In both cases $I$ is preserved. If no exchange exists, then every isometry $f:C\to F$ satisfies
+$f^2+f+1=0$ or $f^2-f+1=0$ (pure Eisenstein type), and $I$ is a free $\Z[\omega]$-module of rank two.
+\dep{C:types}
+\end{theorem}
+
+\begin{theorem}[the rank-four hierarchy]\label{thm:hier}
+Let $n=4$ and $\Theta_G[a,b]\equiv0$.
+\begin{enumerate}
+\item Level~3 does not occur. \dep{Thm.~\ref{thm:kernel}}
+\item The label is Level~2 exactly when there is no exchange and $I$ carries an orthogonal $g$, $g^2+g+1=0$,
+cycling $C\to F\to P$. Then the three marks of $C,F,P$ in $I/2I\cong\F_4^2$ are the nonzero points of one $\F_4$-line.
+\dep{Thm.~\ref{thm:kernel}}
+\item The label is Level~4 exactly when one rational change of basis identifies $(I;C,F)$, simultaneously and with its
+marks, with a Conway--Sloane pair of four distinct weights, or with a 105 pair whose slope, first reduced into
+$[-1,7]$ by the group generated by the two reflections of Section~\ref{sec:l4}, is not one of the five exit slopes
+$-1,1,3,5,7$. The unreduced slope is not tested: $r=-2$, the image of the exit slope $1$, is Level~1.
+\dep{IT, CH, C:105}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[least determinants of integral rank-four parents]\label{thm:min}
+For positive definite integral parents of rank four the following hold.
+\begin{enumerate}
+\item The least determinant of a Level~2 label is $34^2=1156$, with exactly one example up to marked isometry
+\eqref{eq:G1156}. \dep{Thm.~\ref{thm:kernel}, C:L2}
+\item On odd parents (some vector of odd norm) the least determinant of a Level~2 label is $46^2=2116$, with exactly
+one example \eqref{eq:G2116}. \dep{Thm.~\ref{thm:kernel}, C:odd}
+\item The least determinant of any vanishing label above Level~1 is $280$. It is Level~4, with Conway--Sloane weights
+$(1,4,7,10)$. This is the census theorem of \cite[Thm.~D]{FollowUp}; that route uses neither \dep{IT} nor
+Theorem~\ref{thm:kernel}. A second route, without the census, uses Theorem~\ref{thm:kernel}, part~(1) of this theorem,
+Theorem~\ref{thm:hier} and the two templates (Section~\ref{sec:deps}).
+\item At determinant 784 the only vanishing label above Level~1 has both a Conway--Sloane presentation (weights
+$1,4,7,28$) and a 105 presentation ($(u,v)=(2,12)$). The least determinant of a Level~4 label with no simultaneous
+Conway--Sloane presentation is $1600$. \dep{IT, C:105}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[rank five and beyond]\label{thm:five}
+The following hold for index-two pairs of rank at least five.
+\begin{enumerate}
+\item In rank five the parents $G_h$ of \eqref{eq:Gh} with the label $a=10000$, $b=01010$ are Level~3 for
+every integer $h\ge3$. The first three determinants are $588$, $2352$ and $4116$ (odd, even and odd parents).
+For every $n\ge5$ there are
+Level~3 labels on primitive indecomposable integral parents of rank $n$ of either parity. \dep{C:5}
+\item (\emph{Types}, an implication.) In rank five, if a pair $C\cong F$ has no exchange, then every isometry
+$C\to F$ has characteristic polynomial $(x^2-tx+1)^2(x-\varepsilon)$ with $t\in\{-1,0,1\}$ and $\varepsilon=\pm1$; that is, its
+operator type is one of six exceptional types. \dep{C:H5} Nothing is asserted here about pairs whose isometries
+have one of the six types.
+\item (\emph{Least example}.) Among rank-five Level~3 labels with integral parent, the least determinant is $400$. Up
+to an isometry carrying the unordered pair $\{C,F\}$, there is exactly one example (Section~\ref{sec:five}); counted
+with $C,F$ ordered there are two. The same minimum, with the same single example, holds when $C$ itself is required
+to be integral. \dep{C:H5, C:400}
+\item (\emph{Duality}.) Every forward map of a rank-five Level~3 pair preserves $S=C+F$. Hence the dual pair
+$(C^*,F^*)$, whose intersection is $S^*$, is Level~2. \dep{C:H5}
+\item (\emph{Cycles without a whole-space relation}.) In rank five a forward map can fix $I$ and permute $C,F,P$
+cyclically although no operator $h$ on the real five-space satisfies $h^2+h+I=0$ or $h^2-h+I=0$. An example is
+$G_{1156}\oplus\langle101\rangle$. \dep{C:5}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[determinant consequences]\label{cor:det}
+Let $P$ be a positive definite integral rank-four parent of determinant $D$.
+\dep{Thm.~\ref{thm:kernel}, IT}
+\begin{enumerate}
+\item A Level~2 label, or a 105 label, forces $D$ to be a square. A Conway--Sloane label forces
+$D=k_1k_2k_3k_4$ with positive integers $k_i$, all congruent modulo three, and distinct if the label is above
+Level~1.
+\item If $D$ is not a square and has at most two prime factors counted with multiplicity, every vanishing label on $P$
+is Level~1. If $D$ has exactly three prime factors, a vanishing label above Level~1 requires weights $1<p<q<r$ with
+$p,q,r$ primes $\equiv1\pmod3$, so $D\ge7\cdot13\cdot19=1729$. This is a necessary condition on $P$, not a sufficient
+one.
+\item If $P$ is even and $D$ is odd, every vanishing label on $P$ is Level~1.
+\end{enumerate}
+Both hypotheses in (2) are needed: $73^2=5329$ (105, $(u,v)=(3,17)$) and $1729$ (Conway--Sloane $(1,7,13,19)$)
+carry Level~4 labels. \dep{C:det}
+\end{corollary}
+
+The proof of Corollary~\ref{cor:det} is in Section~\ref{sec:det}.
+
+\section{Prime index}\label{sec:primes}
+
+\paragraph{From a sublattice isometry to a rotation.} Let $K,K'\subset M$ have prime index $p$ and let $g$ be an
+isometry of $V$ with $gK=K'$. If $gM=M$ we are done. Otherwise $M\cap gM\ne M$, since $M$ and $gM$ have the same
+covolume, and $M\cap gM$ contains $K'=gK$, which has prime index $p$ in $M$; so $M\cap gM=K'$, and in the same way
+$M\cap g^{-1}M=K$. As $pM\subset K'\subset gM$ and $pM\subset K\subset g^{-1}M$, both $pg$ and $pg^{-1}$ map $M$ into
+itself: they are integral in a basis of $M$. The kernel of $pg$ modulo $p$ is $\{x\in M:gx\in M\}=M\cap g^{-1}M=K$, and
+that of $pg^{-1}$ is $M\cap gM=K'$. Both have index $p$, so both matrices have rank one modulo $p$. If $g$ is an
+involution, $g=g^{-1}$ and $K=K'$. In rank two any remaining $g$ is a rotation. In rank three, after replacing $g$ by
+$-g$, which acts in the same way on sublattices, $\det g=1$, and $g$ fixes the rational axis $\ker(g-1)$ and rotates the
+orthogonal rational plane $\operatorname{im}(g-1)$.
+
+\paragraph{All primes $p\ge7$.} Put $b=1$ if $p^2\equiv1\pmod5$ and $b=3$ if $p^2\equiv4\pmod5$, and
+$c=(4p^2+b^2-25)/20$. Then $c$ is an integer, $c\ge9$, and
+\[
+ H=\begin{pmatrix}10&b\\b&2c\end{pmatrix},\qquad U=\begin{pmatrix}(5-b)/2&-c\\5&(5+b)/2\end{pmatrix}
+\]
+satisfy $\det H=4p^2-25$, $\det U=p^2$, $\operatorname{tr}U=5$ and $U^tHU=p^2H$. Both $U$ and $\operatorname{adj}U=5I-U$
+have rank one modulo $p$, with different kernels because $5$ is a unit. So $U/p$ is an isometry between two
+different sublattices of index $p$. Completing the square, $H[x,y]=10(x+by/10)^2+(2c-b^2/10)y^2$, so $\pm e_1$ are the
+only shortest vectors. An automorphism fixing $e_1$ fixes $e_2$ or sends it to $ke_1-e_2$ with $k=b/5\notin\Z$. Hence
+$\Aut(H)=\{\pm1\}$ and the two sublattices are not conjugate. At $p=7$ this is the form $[5,3,9]$ of
+Theorem~\ref{thm:primemin}(1).
+
+\paragraph{Rank two at $p\le7$.} On the plane let $g$ be one of the remaining rotations, by an angle
+$\theta\notin\pi\Z$, and put $A=pg$ and $t=\operatorname{tr}A=2p\cos\theta$ in a basis of $M$. Then $A$ and
+$\operatorname{adj}A=pg^{-1}$ are integral, $\det A=p^2$, and $t$ is an integer with $|t|<2p$; the bound is strict, so
+the repeated roots $t=\pm2p$, that is $g=\pm1$, do not occur. The form $Q_A(x)=\det(x,Ax)$ is integral, satisfies
+$Q_A(Ax)=p^2Q_A(x)$ and has discriminant $t^2-4p^2<0$, so it is definite and $g$-invariant. A rotation by
+$\theta\notin\pi\Z$ leaves only a line of symmetric forms invariant, so every $g$-invariant form, real ones included, is
+a real multiple of $Q_A$. Replacing $g$ by $-g$, which induces the same map on sublattices, makes $Q_A$ positive
+definite. Write $Q_A=f\,[a,b,c]$ with $f\ge1$ its content and $[a,b,c]=ax^2+bxy+cy^2$ primitive, and change the basis
+of $M$ so that $0\le b\le a\le c$. Comparing coefficients of $Q_A$ gives, in that basis,
+\[
+ A=\begin{pmatrix}(t-bf)/2&-cf\\af&(t+bf)/2\end{pmatrix},\qquad t\equiv bf\pmod2,\qquad 4p^2-t^2=f^2(4ac-b^2).
+\]
+(Replacing $g$ by $g^{-1}$ instead changes $f$ to $-f$ and keeps $t$.) Since $4ac-b^2\ge3a^2\ge3$, there are finitely
+many rows $(t,f,a,b,c)$: $|t|<2p$, $3f^2\le4p^2-t^2$ and $3a^2\le4ac-b^2$. There are 12, 23, 59 and 108 rows for
+$p=2,3,5,7$. At each prime exactly three of them, $(t,f,[a,b,c])=(\pm p,p,[1,1,1])$ and $(0,p,[1,0,1])$, have
+$A\equiv0\pmod p$; then $g\in\Aut(M)$, which is the exit $gM=M$. They are kept in the list because the rank-three
+reduction below takes it as input. The other rows, 9, 20, 56 and 105 of them, have $A$ of rank one modulo $p$, with
+$K=\ker A$ and $K'=\ker\operatorname{adj}A$ modulo $p$. For $p\le5$ every row has $b=0$, $b=a$ or $a=c$, so the form has
+an improper automorphism $R$, namely $\mathrm{diag}(1,-1)$, $\left(\begin{smallmatrix}1&1\\0&-1\end{smallmatrix}\right)$
+or $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. An improper automorphism acts on the similitudes of the
+form as complex conjugation, so $RAR^{-1}=\operatorname{adj}A$ and $RK=K'$. At $p=7$ exactly three rank-one rows have a
+form with $0<b<a<c$, which has no improper automorphism. The row $t=0$, $[a,b,c]=[5,2,10]$, has
+$\operatorname{adj}A=-A$, hence $K=K'$. The rows $t=5$ and $t=-5$ on $[5,3,9]$ are the normalised forms of $g$ and of
+$-g^{-1}$: they give the pair $(K,K')$ and its reciprocal, so there is exactly one failure class
+(Definition~\ref{def:failure}). For $t=5$ the matrix $A$ is the matrix $U$ of the previous paragraph, with
+$\ker A=\ker(1,5)$ and $\ker\operatorname{adj}A=\ker(1,4)$ modulo~7. Every $g$-invariant integral Gram matrix on this
+lattice is $\kappa H$ with $H=\left(\begin{smallmatrix}10&3\\3&18\end{smallmatrix}\right)$, twice the Gram matrix of
+$[5,3,9]$, and $\kappa\in\Z$ because $\gcd(10,3,18)=1$. So $\det M=171\kappa^2$: every integral form on that lattice is
+an integral multiple of $H$.
+
+\paragraph{Rank three at $p\le5$.} After replacing $g$ by $-g$, $g$ is a rotation fixing the rational axis
+$\ell=\ker(g-1)$ and rotating the rational plane $W=\operatorname{im}(g-1)=\ell^\perp$ by an angle $\theta$; if
+$\theta\in\pi\Z$ then $g^2=1$ and $K=K'$. The projection $\Omega=\pi_W(M)$ is stable under $A=pg|_W$ and
+$\operatorname{adj}A=pg^{-1}|_W$, so $(\Omega,A)$ is one of the binary rows above. All 12, 23 or 59 rows are used,
+including the three with $A\equiv0\pmod p$: in rank three the lifted matrix $U$ below can still have rank one modulo
+$p$, and these three rows give 18, 48 and 144 of the rank-one rows of the table. Since $\det g=1$ is now fixed, the
+normalisation $f>0$ is obtained by replacing $g$ by $g^{-1}$, which interchanges $K$ and $K'$ and does not affect
+conjugacy. Normalise the projection to the axis to be $\Z$. Then
+$M=\{(x,z)\in\Omega\times\Z: z\equiv\rho x\pmod d\}$, where $\Omega=\Z^2$ in the reduced basis of the row,
+$d\Z=M\cap\ell$, and $\rho:\Omega\to\Z/d$ is a surjective homomorphism. Stability under $pg$ and $pg^{-1}$ gives
+$\rho A\equiv\rho\operatorname{adj}A\equiv p\rho\pmod d$; adding the two and using $A+\operatorname{adj}A=t$ gives
+$(2p-t)\rho\equiv0$, so $d\mid 2p-t$. No coprimality is assumed, and conductors divisible by $p$ are kept. In
+coordinates $(x,k)$ with $z=\rho x+dk$, where $\rho$ now denotes an integral row vector,
+\[
+ U=\begin{pmatrix}A&0\\(p\rho-\rho A)/d&p\end{pmatrix},\qquad V=\begin{pmatrix}\operatorname{adj}A&0\\(p\rho-\rho\operatorname{adj}A)/d&p\end{pmatrix}
+\]
+are $pg$ and $pg^{-1}$, and $K=\ker U$, $K'=\ker V$ modulo $p$. A row of the table is a triple (binary row, $d$,
+$\rho\bmod d$) with $\rho$ surjective and stable; $\rho$ and $-\rho$ are counted separately. Rank zero modulo $p$ means
+$gM=M$ (six rows at each prime); the table has no row of rank two, so every other stable row has rank one. The $g$-invariant
+forms are $\mu J[x]+\nu z^2$ with $\mu,\nu>0$, where $J$ is the primitive integral Gram matrix of $[a,b,c]$; the mixed
+term vanishes because $g-1$ is invertible on $W$. A map preserving all of them is $Y\oplus\varepsilon$ with
+$Y\in\Aut(\Omega,J)$, proper or improper, and $\varepsilon=\pm1$, and it preserves $M$ exactly when
+$\rho Y\equiv\varepsilon\rho\pmod d$. These universal automorphisms of $M$ are each checked against $\ker U$ and
+$\ker V$. Those with $\varepsilon=-1$ add nothing, since $-(Y\oplus-1)=(-Y)\oplus1$ acts in the same way on
+sublattices. The column ``universal conjugacy'' counts the rank-one rows with $K=K'$ or with a universal automorphism
+carrying $K$ onto $K'$; ``remaining'' is the difference.
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+$p$ & stable rows & rank-one rows & same kernel & universal conjugacy & remaining\\
+\midrule
+2 & 60 & 54 & 14 & 54 & 0\\
+3 & 174 & 168 & 32 & 168 & 0\\
+5 & 710 & 704 & 76 & 668 & 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+So rank three is universal at $p=3$, which gives $n^*(3)\ge3$. At $p=5$, 36 presentations remain. For these the integral metrics are $(mJ[x]+jz^2)/d$ with integers $m,j\ge1$ satisfying
+$mJ+j\rho^{\mathsf T}\rho\equiv0\pmod d$ entrywise: integrality at the vector $(0,d)$ and its pairings with the vectors
+$(x,\rho x)$ gives $\nu=j/d$, and then $\mu=m/d$ because $J$ is primitive. Then $\det M=m^2j\det J/d$, and the bound
+$m^2j\det J\le99d$ leaves exactly one metric on each of the 36 presentations: determinant 16, 25, 80 or 99 on 4, 24,
+4 and 4 of them, with $(m,j)=(2,2)$, $(5,5)$, $(2,10)$ and $(3,3)$ respectively. For each of the first 32 the particular
+metric has extra automorphisms of $M$ that do not respect the splitting into the rotation plane and the axis
+(accidental maps mixing the two summands), and one of these conjugates the pair; so these are not failures, although
+the universal table above could not decide them. The four at 99 have $\Aut(M)=\{\pm1\}$ and two isometries $K\to K'$
+each, and explicit integral changes of basis carry their unordered pairs onto one another: they are one failure
+class.
+
+\paragraph{Index three in rank four.} Let
+\begin{equation}\label{eq:H133}
+ H=\begin{pmatrix}3&-1&-1&-1\\-1&3&0&0\\-1&0&4&0\\-1&0&0&5\end{pmatrix},\qquad
+ K_1=\ker(0,1,2,0),\quad K_2=\ker(1,0,2,2)\pmod3 .
+\end{equation}
+$\Aut(H)=\{\pm1\}$ and there are exactly two isometries $K_1\to K_2$. Minimality and uniqueness come from a
+flag cover of all integral rank-four lattices of determinant at most 133. The cover uses successive shortest
+projected vectors and the elementary bound $d_{i+1}\ge\frac34d_i$. It gives 13{,}490 flags and 4{,}274 isometry
+classes. On each class the 40 index-three sublattices are grouped into orbits under verified automorphisms, and
+every unordered pair of distinct orbits is decided by exact basis-image search; a pair and its reciprocal are tested
+once. Theta counts are used only to separate. Exactly one unordered pair on one class is isometric and non-conjugate,
+the one above, so there is one failure class. The flag cover is rebuilt by the verification package (Section~\ref{sec:cert}).
+
+\paragraph{Proof of Theorems~\ref{thm:primes} and \ref{thm:primemin}.} The constructions give failures in ranks
+$5,4,3,2$ for $p=2,3,5,\ge7$, and failures persist upward. The binary analysis gives rank two for $p\le5$, and the
+ternary table gives rank three for $p=3$. Rank four for $p=2$ is Theorem~\ref{thm:kernel} with
+Theorem~\ref{thm:conj}. The minima at 171 and 99 come from the reductions above. They were confirmed by a direct
+enumeration of every integral binary form of determinant at most 171 and every integral ternary form of determinant at
+most 99, using Minkowski-reduced bounds, all $(p^n-1)/(p-1)$ sublattices, $\Aut(M)$-orbits and exact isometry
+decisions. That enumeration found failures only at 171 (one presentation) and 99 (six presentations, all in the
+failure class of the displayed one), and none below. The minimum 133 is the flag cover. The minimum 400 is
+Theorem~\ref{thm:five}(3).
+
+\section{The kernel theorem by arithmetic type}\label{sec:kernel}
+
+This section proves Theorem~\ref{thm:kernel}. The method was first worked out in an unpublished AI-assisted
+project note; every step that the proof uses is given here, and Section~\ref{sec:status} records the provenance. The finite computation
+was carried out by two separately written programs, which agree row by row (Section~\ref{sec:status}).
+
+\paragraph{The operator and its type.} Take any isometry $f:C\to F$ and put $M=C$, $g=f$. Then
+$[M:M\cap gM]=2$. Both neighbours contain $I$ with index two, so $2M\subset gM$ and $2M\subset g^{-1}M$. Hence
+$\beta=2g$ and $\beta'=2g^{-1}$ are integral endomorphisms of $M$ with $\beta\beta'=4$. The matrix $g$ is rational in a
+basis of $M$ and orthogonal for $B$, so it is semisimple with eigenvalues of absolute value one. The characteristic
+polynomial of $\beta$ is integral, its roots have absolute value 2, and they are closed under $\beta\mapsto4/\beta$, which
+is complex conjugation. A factor of odd degree has a real root, which is $\pm2$, so the irreducible factors are
+$x\mp2$, quadratics and quartics. An irreducible quadratic with roots of absolute value 2 is $x^2-ax+4$ with $a^2<16$,
+which gives the seven quadratics with $|a|\le3$. A quartic factor has four non-real roots, closed under
+$\beta\mapsto4/\beta=\bar\beta$, so it is $x^4-tx^3+sx^2-4tx+16=x^2(Y^2-tY+s-8)$ with $Y=x+4/x=2\operatorname{Re}x$, and
+both roots $Y$ lie in $(-4,4)$. It is irreducible exactly when these roots are irrational. Indeed, a rational quadratic
+factor through a conjugate pair $x,\bar x$ would make $Y=x+\bar x$ rational, and one through $x$ and $x'\ne\bar x$ would
+need $xx'=-4$, so $x'=-\bar x$ and $x+x'=x-\bar x$ would be rational and purely imaginary, hence zero, which is
+impossible for non-real $x$. With $\delta=t^2-4(s-8)$ the two roots are real, distinct and in $(-4,4)$ exactly when
+$0<\delta<(8-|t|)^2$, and they are irrational exactly when $\delta$ is not a square. There are 56 such quartics; a
+brute-force search over all monic integral quartics with roots on $|x|=2$ gives the same list. A
+\emph{type} is a multiset of factors of total degree four with at least one nonlinear factor. There are 105 types. If
+all factors are linear, $g^2=1$ and $g$ itself exchanges $C$ and $F$.
+
+\paragraph{All metrics at once.} Let $\mathcal F(g)$ be the space of $g$-invariant symmetric forms. It is cut out by
+rational linear equations, so $B$ is a real combination of rational forms in $\mathcal F(g)$. An isometry $h=ga$ with
+$a$ preserving every form of a rational basis of $\mathcal F(g)$ is therefore an isometry for $B$. All witnesses
+below are of this kind. Such a witness is a statement about every metric of the family at once.
+
+\paragraph{Hull, floor, and local parts.} Let $O_A=\prod_jO_{k_j}$ be the product of the maximal orders of the
+fields $k_j=\Q[x]/(f_j)$ over the distinct factors, and $A=\Z[\beta,\beta']\subset O_A$. Let $N$ be the exponent of the
+finite group $O_A/A$, so $NO_A\subset A$.
+
+\begin{lemma}[coverage]\label{lem:cover}
+Let $M$ be a lattice with $[M:M\cap gM]=2$ and $g$ of the given type.
+\begin{enumerate}
+\item (\emph{Hull and class list.}) $\Lambda=O_AM$ is an $O_A$-lattice. It splits over the blocks as
+$\Lambda=\bigoplus_j\Lambda_j$ with $\Lambda_j\cong O_{k_j}^{d_j-1}\oplus\mathfrak a_j$ (Steinitz), and only the ideal
+class of $\mathfrak a_j$ matters. Every class contains an integral ideal of norm at most the Minkowski bound. So a list
+containing, for each block, one ideal from every class gives a reference hull $\Lambda_{\mathrm{ref}}$ and a
+$k$-linear isomorphism $\phi:\Lambda\to\Lambda_{\mathrm{ref}}$ commuting with $g$. Then $\phi$ maps $\mathcal F(g)$ onto
+itself, so a witness for $(\phi M,g)$ that preserves every form of $\mathcal F(g)$ transports back to one for $(M,g)$.
+\item (\emph{Floor.}) $N\Lambda=NO_AM\subset AM=M\subset\Lambda$, so $M$ lies between the floor $N\Lambda$ and $\Lambda$,
+and $M$ is $A$-stable.
+\item (\emph{Saturation.}) $O_AM=\Lambda$ by definition of the hull. A lattice $X$ with $O_AX\ne\Lambda$ has no
+sublattice $Y$ with $O_AY=\Lambda$, since $O_AY\subset O_AX$.
+\item (\emph{Local parts.}) For $q\mid N$ put $v=v_q(N)$ and $M_q=M+q^v\Lambda$. Then $M=\bigcap_qM_q$, and conversely
+any family of $A$-stable $M_q$ with $q^v\Lambda\subset M_q\subset\Lambda$ is realised by exactly one $M$ (CRT). The
+conditions $O_AM=\Lambda$ and $A$-stability hold for $M$ iff they hold for every $M_q$.
+\item (\emph{Index.}) Since $\beta\beta'=4$, $g$ and $g^{-1}$ are integral on $M\otimes\Z_q$ for odd $q$, so
+$[M:M\cap gM]$ is a power of two and depends only on $M_2=M+2^{v_2(N)}\Lambda$ (with $M_2=\Lambda$ when $2\nmid N$).
+\item (\emph{Descent.}) Every $A$-stable $X$ with $q^v\Lambda\subset X\subset\Lambda$ is reached from $\Lambda$ by a chain
+of maximal $A$-stable sublattices, each containing $q^v\Lambda$. A maximal $A$-stable sublattice $Y\subset L$ contains
+$qL$, because $L/Y$ is a simple module of $q$-power order and $q(L/Y)\ne L/Y$. So the maximal $A$-stable sublattices of
+$L$ are the preimages of the maximal $A$-submodules of $L/qL$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $O_A=\prod O_{k_j}$ acts on $V=\bigoplus V_j$ through the idempotents, and $\Lambda_j$ is a torsion-free module of
+rank $d_j$ over the Dedekind domain $O_{k_j}$. On $V_j$, $\beta$ is multiplication by the class of $x$, so a $k_j$-linear
+map commutes with $g$, and $B\mapsto B(\phi^{-1}\cdot,\phi^{-1}\cdot)$ preserves the $g$-invariance of a form.
+(2) and (3) are immediate. (4) is the Chinese remainder theorem for the finite module $\Lambda/N\Lambda$, together with
+$O_A(M_q)=O_AM+q^v\Lambda$. (5) $\beta'=4\beta^{-1}$, so both $g=\beta/2$ and $g^{-1}=\beta'/2$ are $q$-adic units on
+$\Lambda\otimes\Z_q$ preserving $M\otimes\Z_q$. (6) Composition series of the finite $A$-module $\Lambda/X$.
+\end{proof}
+
+\paragraph{What the program checks.} The coverage argument uses exactly the following conditions, each tested by the
+program in exact arithmetic (Section~\ref{sec:cert}):
+\begin{itemize}
+\item $O_{k_j}$ is maximal: the round-two multiplier test, and a separate brute-force check that no element of
+$\frac1pO\setminus O$ is integral for each $p$ with $p^2\mid\operatorname{disc}O$ (trap T1a);
+\item the class list: integral ideals of norm at most the Minkowski bound, grouped by explicit $x$ with $x\mathfrak a=
+\mathfrak b$; inequivalence by an exhaustive bounded search;
+\item $N$ is the exponent of $O_A/A$, from a $\Z$-basis of $A$ in $O_A$-coordinates;
+\item local lattices: all maximal $A$-stable sublattices containing $qL$, from minimal invariant subspaces of the dual
+action on $(L/qL)^*$, recursively down to the floor $q^v\Lambda$;
+\item the prefilter: a local lattice with $O_AX\ne\Lambda$ is discarded and not refined (Lemma~\ref{lem:cover}(3)),
+the index-two condition is applied to $M_2$ (Lemma~\ref{lem:cover}(5)), and after recombination both conditions are
+checked again on the global lattice; a failure would be recorded and none occurs;
+\item $U=\{a\in\Aut(\Lambda,Q_0):a^tBa=B\text{ for a rational basis of }\mathcal F(g)\}$ by complete backtracking, where
+$Q_0\in\mathcal F(g)$ is positive definite.
+\end{itemize}
+
+\begin{lemma}[normaliser]\label{lem:N}
+Work on the rational span of $M$. Let $a\in GL_{\Q}(\Q M)$ preserve every form of $\mathcal F(g)$.
+Then $a$ preserves every block $V_j$, and on $V_j$ either
+$aga^{-1}=g$ or $aga^{-1}=g^{-1}$. Hence $aO_Aa^{-1}=O_A$, and if $aM=M$ then $a\Lambda=\Lambda$; so every map that
+preserves $M$ and every form of $\mathcal F(g)$ lies in $U$.
+\end{lemma}
+
+\begin{proof}
+Fix a positive definite $B_0\in\mathcal F(g)$ and put $T=g+g^{-1}$. The form $B_0(x,Ty)$ is symmetric and
+$g$-invariant, and $a$ preserves it and $B_0$, so $B_0(ax,Tay)=B_0(ax,aTy)$ and $aT=Ta$. On $V_j$ the operator
+$2T=\beta+4\beta^{-1}$ has as minimal polynomial that of $Y=x+4/x$ modulo $f_j$, which is $Y\mp4$, $Y-a$ or
+$Y^2-tY+s-8$ for the factors $x\mp2$, $x^2-ax+4$ and the quartics. Distinct factors give coprime polynomials, so the
+$V_j$ are kernels of polynomials in $T$, $aV_j=V_j$, and $a$ is $k_j^+$-linear on $V_j$, where $k_j^+=\Q[T|_{V_j}]$. On
+a rational block $g=\pm1$. Let $k_j$ be a CM field, with complex conjugation $z\mapsto\bar z$ (so $\bar\beta=4/\beta$),
+and regard $V_j$ as a $k_j$-vector space through $\beta$. For a $k_j$-linear functional $\ell$ on $V_j$ and $s\in k_j^+$,
+the form $\operatorname{Tr}_{k_j/\Q}(s\,\ell(x)\overline{\ell(y)})$, extended by zero to the other blocks, is symmetric
+and $g$-invariant, since $g$ acts on $V_j$ by $\beta/2$ and $\beta\bar\beta=4$. As $a$ preserves it for every $s$ and the
+trace form of $k_j^+$ is nondegenerate, $N(\ell(ax))=N(\ell(x))$ with $N(z)=z\bar z$. So $a$ maps every hyperplane
+$\ker\ell$ into itself. If $\dim_{k_j}V_j\ge2$, every $k_j$-line is an intersection of such hyperplanes, so
+$ax\in k_jx$ for every $x$; comparing $x$, $y$ and $x+y$ for independent $x,y$ shows that $a$ is multiplication by one
+scalar of $k_j$, and it commutes with $g$. If $\dim_{k_j}V_j=1$, identify $V_j$ with $k_j$; then $a(x)=\alpha x+\gamma\bar
+x$ with $\alpha,\gamma\in k_j$, because $a$ is $k_j^+$-linear, and $N(a(x))=N(x)$. At each complex place $v$
+this identity holds on the dense image of $k_j$ in $\mathbb C$, hence for all $z\in\mathbb C$, and
+$|\alpha_vz+\gamma_v\bar z|^2=(|\alpha_v|^2+|\gamma_v|^2)|z|^2+2\operatorname{Re}(\alpha_v\bar\gamma_vz^2)$ gives
+$\alpha_v\bar\gamma_v=0$. An element of $k_j$ that vanishes at one place is zero, so $\alpha=0$ or $\gamma=0$: $a$ commutes
+with $g$ on $V_j$, or $aga^{-1}=\bar g=g^{-1}$ there. In every case conjugation by $a$ maps
+$\Q[\beta]=\prod_jk_j$ onto itself by a ring automorphism, hence maps $O_A$ onto itself, and
+$a\Lambda=aO_AM=O_A\,aM$. Such an $a$ also preserves $Q_0$ and the basis of $\mathcal F(g)$, so it lies in $U$ when
+$aM=M$.
+\end{proof}
+
+The supplied positive certificates and the exhaustion are separate. A certificate proves that one module has a witness;
+it is checked by the standalone reader. The exhaustion proves that the certified modules are all modules; it is the
+generator's output, bound key by key to the certificates. Two traps show that each step is needed: with the
+non-maximal order $\Z[2i]$ as hull, all 12 lattices of $(x^2+4)^2$ are lost (T1b), and without saturation 72
+unsaturated lattices of $(x^2+3x+4)(x^2+4)$ have no witness in $U(\Lambda)$ although each has one after re-hulling (T2).
+
+\paragraph{The finite computation.} For each type and each tuple of ideal-class representatives, enumerate every
+$A$-stable lattice $M$ with $N\Lambda\subset M\subset\Lambda$, $O_AM=\Lambda$ and $[M:M\cap gM]=2$. For each $M$, search
+the finite group $U$ for an $a$ with $aM=M$ and either $(ga)gM=M$ (exchange) or $(ga)^2\pm(ga)+1=0$ on the whole
+space with $ga$ fixing $I$ (cycle).
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+& rank 2 & rank 3 & rank 4\\
+\midrule
+types & 7 & 14 & 105\\
+class rows (tuples of ideal classes) & 9 & 18 & 174\\
+presentations $[M:M\cap gM]=2$ & 14 & 148 & 1{,}956\\
+\quad with $M\cap gM\ne M\cap g^{-1}M$ & 6 & 80 & 1{,}187\\
+exchange & 14 & 148 & 1{,}926\\
+cycle, no exchange & 0 & 0 & 30\\
+neither & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here a \emph{presentation} is one lattice $M$ of the enumeration, inside the reference hull of its class row and for
+the fixed model $g_0$ of its type. Presentations are not identified under $U$ or under the centraliser of $g_0$, and
+each of them carries the whole family $\mathcal F(g_0)$ of metrics; so the counts are not numbers of isometry classes,
+and each presentation has exactly one supplied certificate. In rank four, 44 of the 105 types have at least two roots
+of the characteristic polynomial of $\beta$, counted with multiplicity, that are 2-adic units. They carry no
+presentation: $\beta$ has rank one modulo two on $M/2M$, so its characteristic polynomial modulo two is
+$x^3(x-c)$, with at most one root that is a 2-adic unit. Each of the other
+61 types carries presentations in every one of its class rows, 82 rows in all. The rank-two and rank-three columns
+count the same kind of object at index two. They are not comparable with the counts of the rational-axis reduction
+of Section~\ref{sec:primes}, which counts triples (binary row, $d$, $\rho$).
+The 30 cycle-only presentations are exactly the pure Eisenstein types $(x^2\pm2x+4)^2$, 15 each. For them
+Lemma~\ref{lem:E} gives the cycle directly. In all 30 the two index-two sublattices $M\cap gM$ and $M\cap g^{-1}M$ of
+$M$ coincide, so these are not conjugacy failures of any kind: each has a common cycle (an $a\in U$ with
+$(ga)^2\pm(ga)+1=0$ on the whole space and $(ga)I=I$) and no common exchange.
+
+\begin{lemma}[pure Eisenstein type]\label{lem:E}
+If $g^2+g+1=0$ on $V$ and $[M:M\cap gM]=2$, then $M\cap gM=M\cap g^2M$, and $g$ cycles $M\to gM\to g^2M=P$.
+\end{lemma}
+
+\begin{proof}
+$\Sigma=M+gM$ and $\Pi=M\cap gM\cap g^2M$ are $g$-stable, and $2\Sigma\subset\Pi$. So $\Sigma/\Pi$ is a vector space over
+$\F_2[g]=\F_4$, of order a power of 4. Since $[\Sigma:M]=2$ and $[M:\Pi]\in\{2,4\}$, we get $[M:\Pi]=2$. Then
+$\Sigma/I\cong(\Z/2)^2$ has exactly three intermediate lattices, and $g^2M$ is neither $M$ nor $gM$, so it is $P$.
+\end{proof}
+
+The proof uses the identity on the whole space. With a fixed line the quotient is a module over $\F_2\times\F_4$, and
+the conclusion can fail (Theorem~\ref{thm:five}(5)).
+
+\paragraph{Two rows by hand.} For the pure Eisenstein type $(x^2+2x+4)^2$ the hull is $\Lambda=\Z[\omega]^2$ with
+$\beta=2\omega$, $A=\Z[2\omega]$ and $N=2$. Every lattice between $2\Lambda$ and $\Lambda$ is $A$-stable. Saturation and
+index two say that $M/2\Lambda$ is an $\F_2$-subspace $W$ of $\Lambda/2\Lambda\cong\F_4^2$ with $W+\omega W$ of
+dimension four and $W\cap\omega W$ of codimension one in $W$; so $W$ is any of the $15$ hyperplanes. All fifteen have
+$K=K'$, by Lemma~\ref{lem:E}, and none has an exchange in $U=\{\pm1,\pm\omega,\pm\omega^2\}$, because only $\pm1$
+preserve $M$. For $(x^2-3x+4)(x^2+4)$ the fields are $\Q(\sqrt{-7})$ and $\Q(i)$, both of class number one, and
+$\Lambda=O_{\Q(\sqrt{-7})}\oplus\Z[i]$ with $\beta=(\frac{3+\sqrt{-7}}2,2i)$ and $N=6$. At $2$ only $M_2=\Lambda$ is
+$A$-stable, saturated and of index two. At $3$ both residue fields are $\F_9$ and both components of $\beta$ reduce to
+roots of $x^2+1$; besides $\Lambda$ itself, the eight lattices whose reduction modulo $3\Lambda$ is the graph of an
+isomorphism $\F_9\to\F_9$ compatible with $\beta$ are $A$-stable and saturated, each of index $9$ in $\Lambda$. So the
+row has nine presentations, all with $K\ne K'$, and each has an exchange in $U$, of order $32$. Both rows, and the row
+$(x^2-3x+4)(x-2)(x+2)$ with $N=28$ and fourteen presentations, were recomputed by a separate program that enumerates
+every lattice between $q^{v_q(N)}\Lambda$ and $\Lambda$ in Hermite normal form, and agree with the table.
+
+\paragraph{Proof of Theorem~\ref{thm:kernel}.} Let $f:C\to F$ be an isometry and put $(M,g)=(C,f)$. As an orthogonal
+map $g$ is semisimple, and it is rational in a basis of $M$, so its rational conjugacy class is determined by the
+characteristic polynomial of $\beta=2g$, that is, by its type. If every factor is linear, $g^2=1$ and $g$ exchanges
+$C$ and $F$. Otherwise choose a rational $\psi$ with $\psi g\psi^{-1}=g_0$, the model of the type on
+$\bigoplus_jk_j^{d_j}$, and let $\phi$ be the isomorphism of Lemma~\ref{lem:cover}(1) from the hull of $\psi M$ to the
+reference hull. Both maps carry $g$-invariant forms to $g_0$-invariant forms, and $M_0=\phi\psi M$ is one of the
+enumerated presentations, with $[M_0:M_0\cap g_0M_0]=2$. Its witness $h_0=g_0a$ pulls back to
+$h=(\phi\psi)^{-1}h_0(\phi\psi)=g\,(\phi\psi)^{-1}a\,(\phi\psi)$, which preserves every form of $\mathcal F(g)$, in
+particular $B$, and satisfies $hC=F$; it is an exchange if $h_0$ is one, and it satisfies $h^2\pm h+1=0$ and $hI=I$ if
+$h_0$ does. By the table every presentation of a type other than $(x^2\pm2x+4)^2$ has an exchange. For the pure
+Eisenstein types the minimal polynomial of $\beta$ is $x^2\pm2x+4$, because $\beta$ is semisimple, so $f^2\pm f+1=0$,
+and Lemma~\ref{lem:E}, applied to $f$ or to $-f$, shows that $f$ fixes $I$ and cycles $C\to F\to P$. If no exchange
+exists for $(C,F)$ at the given metric, no isometry $f:C\to F$ has a type other than $(x^2\pm2x+4)^2$, because otherwise
+the table would supply an exchange preserving $B$. So every $f$ satisfies $f^2\pm f+1=0$ and fixes $I$, and $I$ is a
+torsion-free module of rank two over $\Z[f]\cong\Z[\omega]$, hence free, since $\Z[\omega]$ is a principal ideal
+domain.
+
+\paragraph{What is not claimed.} Two different tests on the common group $U$ appear in this paper, and they must
+not be confused. For a presentation $M$ write $K'=M\cap gM$ and $K=M\cap g^{-1}M$.
+\begin{itemize}
+\item \emph{Common exchange}: some $a\in U$ with $aM=M$ and $(ga)gM=M$. The 30 pure Eisenstein presentations of rank four
+have none; they have $K=K'$ and a common whole-space cycle.
+\item \emph{Common conjugator}: when $K\ne K'$, some $a\in U$ with $aM=M$ and $aK=K'$. In rank five the six exceptional
+types have 1{,}212 presentations; 816 have $K=K'$, and all 396 with $K\ne K'$ have no common conjugator. At index three
+in rank four, 230 of the 5{,}550 presentations with $K\ne K'$ have no common conjugator (one code lineage,
+Section~\ref{sec:status}).
+\end{itemize}
+By Lemma~\ref{lem:N} every map that preserves $M$ and every form of $\mathcal F(g)$ lies in $U$, so a negative answer
+for $U$ is a statement about all metrics of $\mathcal F(g)$ at once. A particular metric can have
+symmetries outside $U$, and then the pair may even be Level~1. So ``pure Eisenstein implies Level~2'' is false in
+general and is not used, and an empty list of common maps is never read as a counterexample at a fixed metric.
+
+\paragraph{The earlier proof.} Theorem~\ref{thm:kernel} was first obtained from the computer-assisted cover of all
+positive metrics in \cite[Thm.~1.1]{IndexTwo} (17{,}399 nodes, whose terminal certificates were re-read with a kernel test on
+1{,}713 member-isometry exits and 3{,}541 transports), together with a census of 4.6 million rank-four forms. That
+proof is independent of the one above. It is retained as an internal comparison and is no longer a dependency of any
+statement in this paper except where \dep{IT} is named.
+
+\paragraph{Lower ranks.} For $n<4$, add $4-n$ mutually orthogonal lines $\Z f_i$ of norm $\lambda$ to all five
+lattices, with $\lambda$ larger than the norms of some basis of $S$. The vectors of norm $<\lambda$ span the original
+space. The map supplied by Theorem~\ref{thm:kernel} preserves $S'$ and hence that space, and it restricts to an
+exchange or cycle of $C,F,P$. The arithmetic table also gives ranks two and three directly, with an exchange in every
+presentation.
+
+\section{Level~2: the Eisenstein mechanism and its minima}\label{sec:l2}
+
+Assume Level~2 in rank four. By Theorem~\ref{thm:kernel}, $I$ carries $g$ with $g^2+g+1=0$, so it is a free
+$\Z[\omega]$-module of rank two, and $I/2I\cong\F_4^2$. The three marks form one $\F_4$-line. A transposition of two
+marks, conjugated by $g$, gives the other transpositions, so Level~1 holds as soon as $\Aut(I)$ swaps two marks of the
+line. For $x\in I$, $G[x]=-2\,x^tGgx$, so $I$ is even even when $P$ is odd. In a basis $(u,gu,v,gv)$,
+\begin{equation}\label{eq:M}
+ M(p,q,c,d)=\begin{pmatrix}2p&-p&c&d\\-p&2p&-c-d&c\\c&-c-d&2q&-q\\d&c&-q&2q\end{pmatrix},\qquad
+ \det M=(2m)^2,\quad 2m=3pq-c^2-cd-d^2,
+\end{equation}
+and $\det P=m^2$. Take $u$ shortest in $I$; it is primitive over $\Z[\omega]$. Translating $v$ by $\Z[\omega]u$ moves
+$(c,d)$ by the lattice spanned by $(2p,-p),(-p,2p)$, which in the metric $c^2+cd+d^2$ is hexagonal with covering radius
+$p$. So $c^2+cd+d^2\le p^2$ and $q\ge p$, which gives $p^2\le m$, $|c|,|d|\le2p$ and $q\le(2m+p^2)/(3p)$. A mark $x$
+gives an integral overlattice $I+\Z x/2$ iff $Mx\equiv0\pmod2$ and $4\mid M[x]$, and an integral odd one iff
+moreover $M[x]\equiv4\pmod8$. The second test is independent of the lift only because the first holds and $M$ is even.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Census & presentations & incidences & swap & no swap & first no swap\\
+\midrule
+all integral, $m\le34$ & 391 & 703 & 691 & 12 & 34\\
+odd integral, $m\le46$ & 644 & 612 & 600 & 12 & 46\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both censuses the 12 incidences without a swap form one marked class. They have $(p,q)=(4,6)$, resp.\ $(4,8)$, and
+$(c,d)$ in the orbit $\pm(2,0),\pm(0,2),\pm(2,-2)$ of $(2,0)$ under $v\mapsto\zeta v$ for the six units $\zeta$ of $\Z[\omega]$,
+each with two lines; explicit isometries of $I$ carrying line to line join the twelve of each census to its example:
+\begin{equation}\label{eq:G1156}
+ G_{1156}=\begin{pmatrix}4&-2&1&-2\\-2&8&2&-2\\1&2&6&-4\\-2&-2&-4&12\end{pmatrix},\quad a=0101,\ b=1010,
+\end{equation}
+\begin{equation}\label{eq:G2116}
+ G_{2116}=\begin{pmatrix}8&-2&-2&0\\-2&5&-3&7\\-2&-3&16&-8\\0&7&-8&16\end{pmatrix},\quad a=1010,\ b=0100 .
+\end{equation}
+In both, $|\Aut(I)|=12$, there are two forward maps, both fixing $I$, no exchange, and $\Aut(P)=\{\pm1\}$. Here
+``odd'' means a vector of odd norm, not an odd determinant; neither minimum assumes primitivity, and both examples
+are primitive.
+
+\section{Level~4: the two marked families and their exits}\label{sec:l4}
+
+\paragraph{Conway--Sloane \cite{CS}.} Put
+\[
+ S_0=\begin{pmatrix}0&-1&-1&-1\\1&0&1&-1\\1&-1&0&1\\1&1&-1&0\end{pmatrix},\qquad
+ H=\tfrac13S_0\,\mathrm{diag}(k_1,\dots,k_4)\,S_0^t,\qquad a_0=b_0=1111 .
+\]
+Off-diagonal integrality puts all differences $k_i-k_j$ in $3\Z$. The diagonal entries are the triple sums divided by
+three, which then forces each $k_i$ to be an integer. So the $k_i$ are positive integers, all congruent modulo three,
+and $\det H=\prod k_i$. For distinct weights the members are not isometric \cite[Thm.~8]{CH}. Every ordering is covered, because
+for each permutation of the coordinates exactly two signings $\pm T$ of its permutation matrix satisfy
+$TS_0T^t=\pm S_0$, with the sign of the permutation; such a $T$ carries the weights to their permuted order and keeps
+or exchanges the two members. If two weights agree, a lift of their transposition exchanges the
+members.
+
+\paragraph{The 105 pencil.} With $P=N\Z^4$, $a_0=0010$, $b_0=0100$ and
+\[
+ 2N=\begin{pmatrix}2&0&0&0\\0&1&0&0\\2&1&4&0\\0&1&0&2\end{pmatrix},\
+ H_0=\begin{pmatrix}26&12&34&0\\12&16&24&12\\34&24&64&6\\0&12&6&22\end{pmatrix},\
+ H_1=\begin{pmatrix}2&4&2&4\\4&4&4&4\\2&4&0&6\\4&4&6&6\end{pmatrix},
+\]
+the parents are $H=(uH_0+vH_1)/4$. Here $H_0=N^{\mathsf T}AN$ and $H_1=N^{\mathsf T}XN$ for the matrices $A$, $X$ of
+\cite[\S3.2]{IndexTwo}, so $H$ is one quarter of the parent Gram $N^{\mathsf T}(uA+vX)N$ there. The coefficient pairs of the entries generate $\langle(4,0),(2,2)\rangle$, so $H$ is
+integral exactly when $u,v\in\Z$ and $u\equiv v\pmod2$. Direct expansion gives $\sqrt{\det H}=(20u^2+5uv-v^2)/2$.
+\emph{Positivity.} Put $r=v/u$. The determinant vanishes only at $\ell,h=(5\mp\sqrt{105})/2$. $H$ is positive definite
+at $r=0$, and $H_1$ is indefinite because its third diagonal entry is $0$. So $H$ is positive definite exactly for
+$u>0$ and $\ell<r<h$.
+\emph{Period reduction.} Two integral transformations $U,V$ of \cite[Rem.~3.4]{IndexTwo} preserve each member, and
+hence also $I$, $S$ and the parent (the third lattice). Pullback through them acts on $(u,v)$ by
+\[
+ H=\tfrac12\begin{pmatrix}3&1\\-5&-3\end{pmatrix},\qquad K=\tfrac12\begin{pmatrix}223&85\\-585&-223\end{pmatrix}.
+\]
+Both are involutions that interchange $\ell$ and $h$. The reflection $H$ fixes $-1$, and the conjugate $HKH$ of the
+second by the first fixes $7$ \cite[Rem.~3.4]{IndexTwo}. (The conjugate $KHK$ of the first by the second fixes
+$K(-1)=-181/69$, not $7$.) A M\"obius map that preserves $(\ell,h)$ and exchanges its ends acts on $y=(r-\ell)/(h-r)$ as $y\mapsto\kappa/y$
+with $\kappa>0$. So in the coordinate $x=\log((r-\ell)/(h-r))$ the maps $H$, $K$ and $HKH$ are reflections of a line, in
+the points $x(-1)$, $x(-13/5)$ and $x(7)=2x(-1)-x(-13/5)$; here $-13/5=H(7)$ is the fixed slope of $K$ in $(\ell,h)$.
+Hence $\langle H,K\rangle=\langle H,HKH\rangle$ is the infinite dihedral group generated by the reflections in two
+adjacent mirrors, and the closed interval $[-1,7]$ between them is a fundamental domain: every slope of $(\ell,h)$ has
+exactly one image in $[-1,7]$. Since $U$ and $V$ preserve each member and the parent, the level
+is the same along an orbit. Every slope is therefore first reduced into $[-1,7]$ by this group, and only the reduced
+slope is tested, endpoints included. With $KHK$ in place of $HKH$ one obtains a subgroup of index two, with fundamental
+domain $[-181/69,-1]$; its orbits through $(7,99/13)$, for example that of $15/2$, miss $[-1,7]$.
+\emph{Exit slopes.} On $[-1,7]$ the members are isometric exactly at $r=-1,1,3,5,7$. There, maps preserving $I$
+exist and all of them are exchanges.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$r$ & all maps $F\to C$ & preserving $I$ & exchanges among these\\
+\midrule
+$-1$ & 32 & 8 & 8\\
+1 & 2 & 2 & 2\\
+3 & 8 & 2 & 2\\
+5 & 2 & 2 & 2\\
+7 & 288 & 32 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the label is Level~1 at the exits and Level~4 at every other slope of $[-1,7]$. On the whole interval $(\ell,h)$
+the exits are the images of these five slopes under the group generated by $H$ and $HKH$. For example $r=-2=H(1)$,
+at $(u,v)=(2,-4)$, is an exit although $-2$ is not one of the five slopes, and $r=-181/69=K(-1)$, at $(u,v)=(69,-181)$
+with determinant $49$, is the image of $-1$. At $r=-1$, 24 of the 32 member isometries move $I$, and with it the
+original parent $P$; only the 8 exchanges preserve $P$ \cite[Rem.~2.3]{IndexTwo}. So requiring every map to preserve
+$I$ would be false. The non-isometry on the rest of $[-1,7]$ is decided by one finite search over the whole interval. Fix bases of the two
+members $C$ and $F$ of the label $0010/0100$ on the parent $(H_0+rH_1)/4$. An isometry $F\to C$ at slope $r$ is an
+integral unimodular $Y$ with $Y^{\mathsf T}M_C(r)Y=M_F(r)$, where $M_C(r)$ and $M_F(r)$ are the two Gram matrices; both
+sides are linear in $r$. For $r\in[-1,7]$ the norm $M_C(r)[y]$ lies between $M_C(-1)[y]$ and $M_C(7)[y]$, so the $i$-th
+column of $Y$ lies in one of the two ellipsoids $M_C(-1)[y]\le\beta_i$ and $M_C(7)[y]\le\beta_i$, where
+$\beta_i=\max(M_F(-1)_{ii},M_F(7)_{ii})$. Each of the ten entries of the equation holds for all $r$, fixes $r$, or fails.
+The search finds no isometry valid for all $r$, and isometries exactly at $r=-1,1,3,5,7$, with the counts of the table.
+\dep{C:105}
+
+\paragraph{784 and 1600.} On $[-1,7]$, $\sqrt{\det H}\ge3u^2$, so determinants up to 1600 need $u\le3$. Exactly eleven
+integral points pass the bound. As $(u,v;\sqrt{\det H})$ they are
+\begin{gather*}
+ (1,-1;7),\ (1,1;12),\ (1,3;13),\ (1,5;10),\ (1,7;3),\ (2,-2;28),\\
+ (2,0;40),\ (2,10;40),\ (2,12;28),\ (2,14;12),\ (3,21;27).
+\end{gather*}
+Only $(2,12)$ (784) and $(2,0)$ (1600) are off the exit slopes. The other point at each of these determinants,
+$(2,-2)$ and $(2,10)$, lies on an exit slope ($r=-1$, $r=5$), where the members are isometric and exchanged. So those
+labels are Level~1, not second Level~4 examples. At 784 the label also has Conway--Sloane weights $(1,4,7,28)$. Let $G_{105}$ be the parent at $(u,v)=(2,12)$ and
+$G_{\mathrm{CS}}$ the Conway--Sloane parent of these weights. The unimodular change $W$ with rows $(-1,-3,2,0)$,
+$(-1,1,-1,1)$, $(1,2,-1,-1)$, $(0,-1,1,0)$ satisfies $W^{\mathsf T}G_{105}W=G_{\mathrm{CS}}$ and carries both parts of the
+label, $a\mapsto W^{-1}a$ as a vector and $b\mapsto W^{\mathsf T}b$ as a covector, from $0010/0100$ to $1111/1111$. It
+is the map $D$ of the common point $s=1$, $t=6$, $w=(2,8,14,56)$ of \cite[\S3.2]{IndexTwo}, written in the two parent
+bases: $W=N^{-1}D^{-1}(2S_0)^{\mathsf T}$. The parent $G_{105}$ has only the automorphisms $\pm1$, so $\pm W$ are all the
+isometries between the two parents, and both carry the label. At 1600 take $G=H_0/2$; its two vanishing labels $0010/0100$ and $0110/1110$ come from the same template and are
+equivalent. The only Conway--Sloane weights with product 1600, distinct and congruent modulo three, are $(1,4,10,40)$,
+$(1,4,16,25)$ and $(2,5,8,20)$. Their parents have minima 3, 3 and 5, while $H_0/2$ has minimum 7. A Conway--Sloane presentation is in particular an
+isometry of the parent onto one of these three, and the minimum is an isometry invariant. So $H_0/2$ has no
+Conway--Sloane presentation. These statements concern simultaneous placements of the members on the parent, not
+accidental isometries of single members.
+
+\section{Rank five and beyond}\label{sec:five}
+
+\paragraph{The 588 family.} In $S=\Z^5$ take
+\[
+ B_h=\begin{pmatrix}4&-2&1&1&0\\-2&4&-2&1&-1\\1&-2&8&-4&4\\1&1&-4&8&-4\\0&-1&4&-4&h\end{pmatrix},\quad
+ T=\begin{pmatrix}0&-1&0&0&0\\1&-1&0&0&0\\0&0&0&-1&0\\0&0&1&-1&1\\0&0&0&0&1\end{pmatrix},\quad
+ N=\begin{pmatrix}2&1&1&1&0\\0&1&0&0&0\\0&0&1&0&0\\0&0&0&1&0\\0&0&0&0&1\end{pmatrix}.
+\]
+One checks $T^3=1$ and $T^tB_hT=B_h$. The parent is
+\begin{equation}\label{eq:Gh}
+ G_h=N^tB_hN=\begin{pmatrix}16&4&10&10&0\\4&4&1&4&-1\\10&1&14&2&4\\10&4&2&14&-4\\0&-1&4&-4&h\end{pmatrix},
+ \qquad \det G_h=588(3h-8),\qquad a=10000,\ b=01010 .
+\end{equation}
+Then $C=\ker(01010)$, $F=\ker(10100)$, $P=\ker(11110)$ modulo two in $S$-coordinates, and $TC=F$. But
+$TF=\ker(11111)\ne P$, and $e_5\in I$ while $Te_5\notin I$. We prove $\Aut(C)=\Aut(P)=\{\pm1\}$
+for every integer $h\ge3$. It follows that the only maps $C\to F$ are $\pm T$, and both move $I$.
+
+\emph{Small parameters.} For $3\le h\le13$, put $m=\max(10,h)$. In each of $C$ and $P$, list the pairs
+$\{\pm x\}$ with $0<B_h[x]\le m$. This requires only the integer box $x_i^2\le m(B_h^{-1})_{ii}$,
+by Cauchy--Schwarz with the dual coordinate vectors. Label a pair by $B_h[x]$ together with the sorted list
+of $(B_h[y],|x^tB_hy|)$ over all other pairs, retaining repetitions. The counts are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+h&3&4&5&6&7&8&9&10&11&12&13\\\hline
+ C&37&22&15&15&11&11&9&9&9&10&10\\
+ P&37&23&14&14&12&12&8&8&8&9&9
+\end{array}
+\]
+In each of these 22 lists the labels are distinct, the vectors span, and the graph joining
+nonorthogonal pairs is connected (\texttt{arith\_core/family.py}, run by \texttt{--example}).
+Thus an automorphism fixes every pair, and the scalar products force the signs to agree.
+
+\emph{Why the check stops at 13.} The space $W=\{x_5=0\}$ has orthogonal complement spanned by
+$u=e_5-(e_3-e_4)/3$, of norm $h-8/3$. For $h\ge13$ a vector of last coordinate $k\ne0$ has
+norm at least $k^2(h-8/3)>10$. In each lattice the vectors of norm at most 10 span $W$.
+For $C$ use $e_1,e_3,e_2-e_4,e_2+e_3+e_4$, and for $P$ use
+$e_1+e_2,e_3+e_4,e_2+e_3,e_1-e_4$.
+Every automorphism therefore preserves $W$ and acts on $\R u$ by a sign.
+The metric on $W$, the decomposition and the two lattices are independent of $h$.
+Consequently the automorphism groups are exactly those at $h=13$.
+
+\paragraph{Extending the family.}
+Starting from $h=4$ (even) or $h=5$ (odd), extend the Gram matrix from rank $n\ge5$ to $n+1$ by a vector $e_{n+1}$ with
+$e_{n+1}\cdot e_n=1$, $e_{n+1}\cdot e_i=0$ for $i<n$ and norm $d_{n+1}=20+4(n-5)$; extend $T$ and $N$ by the identity and
+the label by zeros. Then $T$ is still an isometry, it fixes $e_{n+1}$, and $e_5$ still moves out of $I$. In each of the
+five lattices the ambient metric has last Schur complement $s_5=h-8/3\in\{4/3,7/3\}$.
+Successively $s_{n+1}=d_{n+1}-1/s_n$. In particular $s_6>19$ and $s_{n+1}>d_n$ for $n\ge6$.
+In $C$ and $P$ the old space is spanned by vectors of norm at most 10 at rank five (use the frames above
+and $e_5$), and at most $d_n$ thereafter. Every vector outside the old space has norm at least $s_{n+1}$.
+Hence every automorphism of the enlarged $C$ or $P$ preserves the old space and, by induction, acts on it by a sign.
+If the sign on the orthogonal complement differs, twice the projection of $e_{n+1}$ to the old space must
+belong to the old lattice. Its last coordinate $2/s_n$ is $3/2$ or $6/7$ at $n=5$ and lies strictly between
+zero and one for $n>5$. Thus $\Aut(C)=\Aut(P)=\{\pm1\}$ persists and $\pm T$ remain the only maps $C\to F$.
+The parity stays that of $h$, the entry $e_2\cdot e_3=1$ of $G_h$ gives primitivity, and any orthogonal
+splitting of $P$ would give a further sign change.
+For contrast, starting at $h=3$ gives $2/s_5=6$. Twice the projection is then
+$6e_5-2e_3+2e_4\in C\cap P$, so the two signs can be chosen independently in rank six.
+This proves Theorem~\ref{thm:five}(1).
+
+\paragraph{Types in rank five.} The arithmetic method of Section~\ref{sec:kernel} in rank five gives 196 types,
+330 class rows and 23{,}368 index-two presentations. Theorem~\ref{thm:five}(2) is an implication about types, and it
+needs only the 190 types outside the six exceptional ones: in each of them every presentation has an exchange that
+preserves every invariant metric. For 88 of the 190 the reason is that no presentation exists: $\beta$ has rank one
+modulo two on $M/2M$, so its characteristic polynomial modulo two is $x^{n-1}(x-c)$, and at most one root of the
+characteristic polynomial of $\beta$, counted with multiplicity, is a 2-adic unit; the 88 types have at least two. The other 102 types have 22{,}156 presentations,
+each with an explicit exchange. The remaining 1{,}212 presentations lie in the six types $(x^2+sx+4)^2(x\mp2)$, $s\in\{0,\pm2\}$,
+that is $(x^2-tx+1)^2(x\mp1)$ for $g$, with $t=-s/2\in\{0,\pm1\}$. The implication does not reverse: the rank-five control
+$B_3$ of Table~\ref{tab:three} has a forward map of the exceptional type $(x^2+x+1)^2(x-1)$ and an exchange. The theorem makes no claim about the presentations of the six types, and a verifier that checks only the
+implication certifies nothing about them. For the record, the full tabulation of the six types gives 120 presentations
+with a common exchange (all Gaussian) and 1{,}092 without; so 22{,}276 of the 23{,}368 presentations have a common
+exchange. Of the 1{,}092, 396 have $K\ne K'$ and no common conjugator. Of the other 696, which have $K=K'$, 300 (all
+Eisenstein) have a common map fixing $I$ that permutes $M,gM,P$ cyclically, and 396 have neither. This is Theorem~\ref{thm:five}(2).
+
+\paragraph{Every forward map preserves $S$.} Let $(C,F)$ be a rank-five pair at Level~3 and let $g$ be any forward
+map. There is no exchange, so by Theorem~\ref{thm:five}(2), after replacing $g$ by $-g$ (also a forward map, with the
+same action on lattices), the characteristic polynomial of $g$ is $(x^2-tx+1)^2(x-1)$ with $t\in\{-1,0,1\}$. As $g$ is
+orthogonal it is semisimple, so its minimal polynomial divides $c(x)=(x-1)(x^2-tx+1)=x^3-(t+1)x^2+(t+1)x-1$. Since
+$c$ is monic with constant term $-1$, both $g^3$ and $g^{-1}=g^2-(t+1)g+(t+1)$ are integral polynomials in $g$, and
+$\Lambda=C+gC+g^{-1}C=C+gC+g^2C$ is $g$-stable. Both neighbours $gC=F$ and $g^{-1}C$ meet $C$ with index two
+(apply $g^{-1}$ to $[F:I]=2$), so $2gC\subset C$, $2g^{-1}C\subset C$ and $2\Lambda\subset C$; as $g\Lambda=\Lambda$, also
+$2\Lambda\subset gC=F$, so $2\Lambda\subset I$. The quotient $\Lambda/C$ is generated by the images of $gC$ and
+$g^{-1}C$, each of order two, so $[\Lambda:C]\in\{2,4\}$.
+
+Suppose $[\Lambda:C]=4$ and put $U=C/2\Lambda\subset\Lambda/2\Lambda\cong\F_2^5$, of dimension three. Then
+$U\cap gU=I/2\Lambda$ and $gU\cap g^2U=gI/2\Lambda$ have dimension two. They differ because $gI\ne I$, so they span $gU$,
+and $U+g^2U\supset U+gU+g^2U=\Lambda/2\Lambda$ has dimension five. If $t=\pm1$, then $c(x)\equiv x^3-1\pmod2$, so
+$g^2\equiv g^{-1}$ on $\Lambda/2\Lambda$ and $\dim(U+g^{-1}U)=3+3-\dim g^{-1}(gU\cap U)=4$. If $t=0$, the integral
+endomorphism $g^2+1$ of $\Lambda$ has rational rank one ($g^2=-1$ on the four-space, $g^2=1$ on the line), hence rank
+at most one modulo two, and $\dim(U+g^2U)\le\dim U+1=4$. Both cases contradict $\dim=5$. Hence $[\Lambda:C]=2$,
+$\Lambda=C+gC=S$, and $gS=S$. Since $g$ was an arbitrary forward map, every forward map preserves $S$ and $S^*$.
+
+\paragraph{Duality.} An isometry $h$ of $V$ satisfies $hC=F$ if and only if $hC^*=F^*$, and $hS=S$ if and only if
+$hS^*=S^*$. The dual pair has $C^*\cap F^*=(C+F)^*=S^*$ and $C^*+F^*=(C\cap F)^*=I^*$, both indices are two, and its
+forward maps are exactly the forward maps of $(C,F)$. All of them fix $S^*$, and an exchange of the duals would be an
+exchange of $(C,F)$. So $(C^*,F^*)$ is at Level~2. This is Theorem~\ref{thm:five}(4). The converse fails: a Level~2
+pair whose forward maps fix both $I$ and $S$ (for instance $G_{1156}\oplus\langle101\rangle$ below) has a Level~2 dual.
+
+\paragraph{Integral members.} Suppose $C$ is integral; then so is $F=gC$. For $c\in C$, $f\in F$ we have $2f\in2S\subset C$,
+so $2B(c,f)=B(c,2f)\in\Z$, and $B[c+f]=B[c]+2B(c,f)+B[f]\in\Z$. Thus $B[s]\in\Z$ on $S$, and $\beta=2B\bmod2$ is an
+alternating form on $S/2S\cong\F_2^5$ for which the hyperplanes $C/2S$ and $F/2S$ are totally isotropic. If $\beta\ne0$, a
+totally isotropic hyperplane forces $\operatorname{rank}\beta=2$, and every totally isotropic hyperplane contains the
+three-dimensional radical $R$ (if $R\not\subset H$ then $H+R$ is everything and $H\subset R$). So $R=C/2S\cap F/2S=I/2S$.
+As $g$ preserves $S$ and $B$, it preserves $R$ and hence $I$, a contradiction. So $\beta=0$ and $S$ is integral, and so
+are $P$, $C$, $F$, $I\subset S$. The converse is not used. For pairs with a forward map that moves $I$ and preserves
+$S$, an integral $P$ does not force an integral $C$: rows of the census below with integral $P$ and nonintegral $C$
+occur (22{,}099 of the 33{,}937 kept rows). For Level~3 pairs the census decides this only up to determinant $400$, where all 64
+rows have $C$ integral.
+
+\paragraph{The least example: determinant 400.} Let $(C,F)$ be a rank-five pair at Level~3 with $P$ integral, and let
+$g$ be a forward map, normalised as above: its characteristic polynomial is $(x^2-tx+1)^2(x-1)$ with $t\in\{-1,0,1\}$,
+and $gS=S$. Split $V$ into the rotating four-space and the fixed line of $g$. The block projection $\Omega$ of $S$ is a
+torsion-free module over $\Z[g]\cong\Z[i]$ ($t=0$) or $\Z[\omega]$ ($t=\pm1$), hence free of rank two. Normalise the
+line coordinate so that $S$ projects onto $\Z$. Then the part of $S$ on the line is $\Z w$ with $w=(0,\delta)$,
+$\delta\ge1$, and $S=\{(x,\rho x+\delta k):x\in\Omega,\ k\in\Z\}$ for a surjective
+homomorphism $\rho:\Omega\to\Z/\delta$, and $g(x,z)=(Tx,z)$ with $T=g|_\Omega$. Stability of $S$ gives
+$\rho T\equiv\rho\pmod\delta$, so $\rho$ factors through $\Omega/(T-1)\Omega\cong(\Z/(2-t))^2$ and $\delta\mid2-t$. In a
+ring basis
+$(u_1,Tu_1,u_2,Tu_2)$ the matrix of $T$ consists of two blocks $\bigl(\begin{smallmatrix}0&-1\\1&t\end{smallmatrix}\bigr)$,
+$\rho\equiv(s,s,u,u)\pmod\delta$, and in the coordinates $(x,k)$
+\[
+ g=\begin{pmatrix}T&0\\(\rho-\rho T)/\delta&1\end{pmatrix}.
+\]
+If $t=1$, then $\delta=1$, $S=\Omega\oplus\Z w$, and $(-T)\oplus1\equiv T\oplus1\pmod{2S}$ is a forward map of type
+$t=-1$ that acts on the lattices between $2S$ and $S$ exactly as $g$ does. If $t=0$ and $\delta=1$, then
+$g^2\equiv1\pmod{2S}$, so $gF=g^2C=C$ and $g$ is an exchange. What remains is Eisenstein ($t=-1$) with
+$\delta\in\{1,3\}$ and Gaussian ($t=0$) with $\delta=2$.
+
+\emph{Rows.} An index-two sublattice of $S$ is the kernel of a nonzero row $l\in\F_2^5$ in the coordinates $(x,k)$. If
+$C=\ker l$, then $F=gC=\ker f$ with $f=lg^{-1}$, $P=\ker r$ with $r=l+f$, and $g^{-1}I=\ker l\cap\ker m$ with $m=lg$
+(all modulo two). A pair needs $f\ne l$, and $g$ moves $I$ exactly when $m\notin\{f,r\}$: $m=f$ means $g^2C=C$, so that
+$g$ is an exchange, and $m=r$ means that $g$ fixes $I$ and permutes $C,F,P$ cyclically.
+
+\emph{Integrality on $S$.} We have $gP\ne P$, since otherwise $gI=g(C\cap P)=F\cap P=I$. So the integral lattices $P$
+and $gP$ are distinct of index two in $S$, and $P+gP=S$. For $x\in P$ and $y\in gP$ we have $2y\in2S\subset P$, so
+$B[x+y]=B[x]+B(x,2y)+B[y]\in\Z$. Hence $B[s]\in\Z$ for every $s\in S$: $2B$ is even integral on $S$ (although $B$ need not
+be integral there).
+
+\begin{lemma}[the line normalisation]\label{lem:line}
+Let $w=(0,\delta)$ be the generator of $S$ on the fixed line, $n=B[w]$, and $H$ the metric on $\Omega$, so that
+$B[(x,z)]=H[x]+nz^2/\delta^2$.
+\begin{enumerate}
+\item $w\in P$.
+\item $\delta\mid n$; write $n=\delta j$ with $j\ge1$.
+\item $M=2\delta H$ is an even integral form on $\Omega$.
+\item $\det P=4\det S=4n\det H=j\Delta^2/(4\delta^3)$, where $\Delta^2=\det M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $gw=w$: if $w\in C$ then $w=gw\in gC=F$, and if $w\in F$ then $w=g^{-1}w\in C$; in both cases $w\in I$.
+Otherwise the image of $w$ in $S/I\cong(\Z/2)^2$ is the nonzero class of $P/I$. Either way $w\in P$.
+(2) For $s=(x,z)\in S$ we have $B(s,w)=nz/\delta$. If $\delta=3$, take $s_0\in S$ with $z=1$; then
+$s=2s_0\in2S\subset I\subset P$ has $z=2$. If $\delta=2$, the lattice $S_0=\{(x,z)\in S:z\text{ even}\}$ has index two in
+$S$ and is $g$-stable, because $g$ fixes the line coordinate. It is not $P$: if $gP=P$ then $gI=g(C\cap P)=F\cap P=I$.
+So $P$ contains some $s$ with $z$ odd. In both cases $s,w\in P$ and $P$ is integral, so $nz/\delta\in\Z$ with $z$ prime
+to $\delta$, and $\delta\mid n$. For $\delta=1$ there is nothing to prove.
+(3) For $x\in\Omega$ the vector $(\delta x,0)$ lies in $S$, since $\rho(\delta x)\equiv0\pmod\delta$. Hence
+$2B((\delta x,0),(y,\rho y))=2\delta H(x,y)\in\Z$ for all $x,y\in\Omega$, because $2B$ is integral on $S$. Moreover
+$(x,\rho x)\in S$ and $B[(x,\rho x)]=H[x]+j(\rho x)^2/\delta\in\Z$, because $2B$ is even on $S$; so $\delta H[x]\in\Z$
+and $M[x]=2\delta H[x]$ is even.
+(4) In the basis of $S$ formed by the lifts $(e_i,\rho e_i)$ of a basis of $\Omega$ and by $w$, the Gram matrix of $B$
+is $\bigl(\begin{smallmatrix}H+(n/\delta^2)\rho^{\mathsf T}\rho&(n/\delta)\rho^{\mathsf T}\\(n/\delta)\rho&n\end{smallmatrix}\bigr)$,
+of determinant $n\det H$ by the Schur complement. Since $\det M=(2\delta)^4\det H$ and $[S:P]=2$,
+$\det P=4n\det H=4\delta j\Delta^2/(16\delta^4)$.
+\end{proof}
+
+\emph{The finite list.} In the ring basis $M=2\delta H$ is
+\[
+ M_E=\begin{pmatrix}2p&-p&a&b\\-p&2p&-a-b&a\\a&-a-b&2q&-q\\b&a&-q&2q\end{pmatrix}\ (t=-1),\qquad
+ M_G=\begin{pmatrix}2p&0&a&b\\0&2p&-b&a\\a&-b&2q&0\\b&a&0&2q\end{pmatrix}\ (t=0),
+\]
+with $\det M=\Delta^2$, $\Delta=(4-e)pq-a^2-eab-b^2$, and $e=1$ for $M_E$, $e=0$ for $M_G$. Take $u_1$ shortest in
+$\Omega$; it is primitive over the ring, because a nonunit factor would shorten it. Translating $u_2$ by ring multiples
+of $u_1$ moves $(a,b)$ by the lattice generated by $(2p,-p)$ and $(p,p)$ (Eisenstein) or by $(2p,0)$ and $(0,2p)$
+(Gaussian). In the first case the triangles of this lattice are equilateral for $a^2+ab+b^2$ with circumradius $p$, so
+one may take $a^2+ab+b^2\le p^2$; in the second, $|a|,|b|\le p$. As $u_2\ne0$, $q\ge p$. Hence $\Delta\ge2p^2$ and, by
+Lemma~\ref{lem:line}(4),
+\[
+ \det P=\frac{j\Delta^2}{4\delta^3}\le400\iff j\Delta^2\le1600\,\delta^3 .
+\]
+In the coordinates $(x,k)$,
+\[
+ 2B=\begin{pmatrix}(M+2j\rho^{\mathsf T}\rho)/\delta&2j\rho^{\mathsf T}\\2j\rho&2j\delta\end{pmatrix},
+\]
+which must be even integral, and $2B$ must vanish modulo two on $\ker r$ for $P$ to be integral. There is no
+coefficient cutoff: $p,q,a,b,j$ are bounded by the displayed inequalities. The tuples $(t,\delta,p,q,a,b,\rho,j)$ with
+$2B$ even integral on $S$ number 16{,}201 (16{,}177 if one also imposes $|a|,|b|\le p$ in the Eisenstein case, which
+still covers every lattice, because the Voronoi cell of the translation lattice has the vertices
+$\pm(p,0),\pm(0,p),\pm(p,-p)$). Their rows with $f\ne l$, $m\notin\{f,r\}$ and $P$ integral number 33{,}937. Of these, 33{,}379 below 400 and 494
+at 400 have explicit exchanges. The remaining 64, all Gaussian with $\delta=2$ and all at determinant 400, form one
+class under isometries carrying the unordered pair $\{C,F\}$; 64 explicit transports to one representative are
+stored and checked. Counted as ordered pairs $(C,F)$ they form two classes, because an isometry carrying $(C,F)$ to
+$(F,C)$ would be an exchange. A representative is
+\[
+ G_{400}=\begin{pmatrix}3&0&-1&2&2\\0&8&-4&-2&0\\-1&-4&5&0&0\\2&-2&0&5&0\\2&0&0&0&4\end{pmatrix},\qquad a=01001,\ b=11001.
+\]
+By complete enumeration, $\Aut(C)=\Aut(F)=\{\pm1\}$ (a direct test, not inferred from the parent),
+$|\Aut(P)|=8$, $|\Aut(S)|=16$, and the isometries $C\to F$ are exactly two, $\pm g$, both moving $I$; there is no
+exchange. All five lattices are integral, with $\det P=\det C=\det F=400$, $\det S=100$ and $\det I=1600$. Two
+integrality implications are used. First, integral $C$ forces integral $S$ (shown above), and then $P,F,I\subset S$ are
+integral; since $\det C=\det P$, the least $\det C$ over Level~3 pairs with integral $C$ is at least the least $\det P$
+over Level~3 labels with integral $P$, which is 400, and $G_{400}$ attains it. Second, integral $P$ alone does not
+force integral $C$; that converse is not used, and in all 64 rows $C$ is integral anyway. This is
+Theorem~\ref{thm:five}(3). Unlike the 588 family, this mechanism is Gaussian: the forward map has type $(x^2+1)^2(x-1)$.
+
+\paragraph{The kernel pair at 400.} Theorem~\ref{thm:primemin}(4) is the same example in the form of
+Definition~\ref{def:failure}. Inside the member $C$ the two sublattices are $K=I$ and $K'=g^{-1}I=C\cap g^{-1}C$. They
+are distinct because $g$ moves $I$, isometric through $g^{-1}$, and not conjugate because $\Aut(C)=\{\pm1\}$ fixes
+every sublattice; there are exactly two isometries $I\to g^{-1}I$. The unordered pair $\{I,g^{-1}I\}$ does not depend
+on the forward map: the forward maps are exactly $\pm g$, and $-g$ gives the same lattice $g^{-1}I$. If the members are
+interchanged and one starts from $F$, the pair inside $F$ is $\{I,gI\}$. The inverse map $g^{-1}:F\to C$ carries $I$ to
+$g^{-1}I$ and $gI$ to $I$; it reverses the order. So the unordered marked lattices $(F;\{I,gI\})$ and $(C;\{I,g^{-1}I\})$
+are isometric, and both choices of member give the same failure class. The ordered kernel pairs $(C;I,g^{-1}I)$ and
+$(C;g^{-1}I,I)$ are not isometric, since $\Aut(C)=\{\pm1\}$; this is a statement about the kernel pair inside one
+member, separate from the two ordered classes of member pairs $(C,F)$ above. Conversely, a failure $(M;K,K')$ at index
+two with an isometry $f:K\to K'$ gives members $M\ne fM$ with $M\cap fM=K'$, and the pair is Level~3: a forward map
+$h$ fixing $K'$ would make $h^{-1}f\in\Aut(M)$ carry $K$ to $K'$ (the proof of Theorem~\ref{thm:conj}). The
+reciprocal failure $(M;K',K)$ gives the members $M,f^{-1}M$, which $f$ carries onto $fM,M$: the same unordered member
+pair. So a failure with integral $M$ gives a Level~3 pair whose member $M$ is integral, with the same determinant, and
+a Level~3 pair with integral $C$ and forward map $g$ gives the failure $(C;I,g^{-1}I)$; the least determinants agree.
+In general the member pair obtained from a failure depends on the choice of $f$. At determinant 400 it does not
+matter: if an isometry $\psi$ carries $\{M,fM\}$ onto $\{C,F\}$, then $\psi f\psi^{-1}$ is $\pm g$ or $\pm g^{-1}$,
+because the isometries $C\to F$ are exactly $\pm g$, so $\psi$ carries $(M;K,K')$ onto $(C;g^{-1}I,I)$ or onto
+$(F;gI,I)$, and both lie in the failure class above. Hence Theorem~\ref{thm:primemin}(4) follows from
+Theorem~\ref{thm:five}(3), in its form with $C$ integral. Every statement about $G_{400}$ in this paragraph was checked for both members by
+complete isometry enumeration (\texttt{tests/join400.py}).
+
+\paragraph{Cycles and whole-space relations.} ``Order three'' can describe the permutation induced on $\{C,F,P\}$ or
+the operator. Take $G_{1156}\oplus\langle101\rangle$ with the label $01010/10100$. All four isometries $C\to F$ fix $I$
+and permute $C,F,P$ cyclically, and none is an exchange, so the pair is Level~2 in rank five. No operator $h$ on the
+real five-space satisfies the whole-space relation $h^2+h+I=0$ or $h^2-h+I=0$: such an $h$ has no real eigenvalue, and
+the dimension is odd. Each of the four maps satisfies such a relation on the four-space of $G_{1156}$ and acts by
+$\pm1$ on the line. So the induced permutation is cyclic while no whole-space relation holds; it is a polynomial
+relation of the form $(h^2\pm h+I)(h-\varepsilon I)=0$ with $\varepsilon=\pm1$ instead. Replacing an operator by its negative changes its order (three to
+six) without changing its action on lattices. In the six exceptional rank-five types the same phenomenon occurs for common maps:
+300 presentations have a common map fixing $I$ that permutes the three lattices cyclically.
+
+\section{Proof of the determinant corollary}\label{sec:det}
+
+(1) For Level~2, $I$ has Gram $M(p,q,c,d)$ with $\det I=(2m)^2$, and $\det P=\det I/4=m^2$. For 105, $u\equiv v\pmod2$
+makes $20u^2+5uv-v^2$ even, so $D=((20u^2+5uv-v^2)/2)^2$. For Conway--Sloane see Section~\ref{sec:l4}. By
+Theorem~\ref{thm:hier}, Level~3 does not occur and Level~4 is one of the two templates.
+
+(2) If $D$ is not a square, only a Conway--Sloane label can be above Level~1. Four distinct positive weights include
+at most one equal to 1, and the other three are distinct integers greater than 1, so $D$ has at least three prime
+factors with multiplicity. With exactly three, the weights are $1$ and three distinct primes, all $\equiv1\pmod3$.
+
+(3) Let $P$ be even with $D$ odd. \emph{Level~2:} the cycle $g$ carries $P$ to $C$ and $F$, so all three are even. For
+exclusive vectors $c\in C$, $f\in F$, the sum $c+f$ lies in $P$, so $2B(c,f)=B[c+f]-B[c]-B[f]$ is even and $B(c,f)\in\Z$.
+Then $S$ is integral and $D=4\det S$, a contradiction. \emph{105:} the diagonal entry $4u+v$ must be even, so $v$ is
+even, hence $u$ is even, and $D$ is even. \emph{Conway--Sloane:} the diagonal entries are the triple sums of weights
+divided by three, so all four triple sums are even. Hence every weight is even and $16\mid D$. So the label is
+Level~1. This recovers, by a different argument, the statement in the corollary to \cite[Thm.~S]{FollowUp} that every
+vanishing even characteristic of an even rank-four lattice of odd determinant has a symmetry witness; Theorem~S
+itself, an integral lift of an involution of $\F_2^4$ for every positive real form with balanced minima, is
+stronger and is not recovered here.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+example & exchange & forward, fixing $I$ & forward, moving $I$ & level\\
+\midrule
+control: $\mathrm{diag}(1,1,3,5)$, $a=b=1100$ & yes (16 of 16) & yes & no & 1\\
+control: $B_3$ (rank 5), rows $01000$, $10000$ & yes (2 of 8) & yes (8 of 8) & no & 1\\
+105 pencil at $r=-1$ & yes (8 of 32) & yes (8 of 32) & yes (24 of 32) & 1\\
+$G_{1156}$ & no & yes (2 of 2) & no & 2\\
+$G_{1156}\oplus\langle101\rangle$ (rank 5) & no & yes (4 of 4) & no & 2\\
+$G_3$ (rank 5), $a=10000$, $b=01010$ & no & no & yes (2 of 2) & 3\\
+$G_{400}$ (rank 5) & no & no & yes (2 of 2) & 3\\
+280 parent (Conway--Sloane $1,4,7,10$) & no & no & no & 4\\
+\bottomrule
+\end{tabular}
+\caption{The three properties, by complete enumeration of all isometries $C\to F$ (counts are maps with the property
+of all maps). An exchange is a forward map fixing $I$, so ``exchange, but no forward map fixing $I$'' is impossible.
+Every other combination appears except ``no exchange, forward maps both fixing and moving $I$'', which was not
+decided.}\label{tab:three}
+\end{table}
+
+\section{The verification package}\label{sec:cert}
+
+One folder accompanies this paper. It holds the paper and its source, a reader's guide (\texttt{README.md}), a
+verification guide with a table from commands to claims (\texttt{VERIFY.md}), the expected output, the licenses, a
+citation file, a list of SHA-256 digests (\texttt{SHA256SUMS}) and the programs. The programs use only the Python
+standard library (Python 3.10 or later), run offline from any working directory, write nothing inside the folder,
+and refuse to run when assertions are disabled. The two published archives used by the Level~4 route are not
+included; a reader who wants that route supplies them, and the program identifies them before using them.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{4.4cm}>{\raggedright}p{7.6cm}>{\raggedleft\arraybackslash}p{2.6cm}}
+\toprule
+command (\texttt{python -I -B} \dots) & what it checks & time\tabularnewline
+\midrule
+\texttt{integrity.py} & file identity against \texttt{SHA256SUMS}; no mathematics & $<1$\,s\tabularnewline
+\texttt{reader.py --example} & the index-seven pair of Section~\ref{sec:example}, an exchange with a negative control,
+a pure Eisenstein cycle, the pair at 400, and the rank-five signatures & $<1$\,s\tabularnewline
+\texttt{reader.py --quick} & the arithmetic suite below with the rebuild limited to ranks two and three & about 5\,min\tabularnewline
+\texttt{reader.py --full} & samples, all certificates, prime tables, flag cover, the 400 audit, Level~2
+censuses, traps, common-group statistics, rebuild of ranks two to five & about 8\,min\tabularnewline
+\texttt{reader.py --damage} & 41 checks of fault detection, controls and command behaviour on temporary copies & about 25\,s\tabularnewline
+\texttt{reader.py --level4} & the marked families of Section~\ref{sec:l4}: reduction, exits, slopes, eleven points,
+784, 1600, Level~4 witnesses & about 5\,s\tabularnewline
+\texttt{reader.py --level4 --index-two} \textit{A} \texttt{--lattice-theta} \textit{B} \texttt{--out} \textit{D}
+& identification of the two published archives, then their own verifiers, the det-280 certificate and its
+Conway--Sloane presentation; add \texttt{--full-census} for the census of \cite[Thm.~D]{FollowUp} & under 3\,min; with \texttt{--full-census} about 40\,min\tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+Here \texttt{--workers N} starts $N$ worker processes beside the driver. The times are for one Windows run, with
+\texttt{--workers 4} for \texttt{--quick} and \texttt{--full}; the counts, verdicts and digests are deterministic and are listed in the expected output.
+
+\paragraph{Generator and checkers.} The \emph{generator} computes types, maximal orders, ideal classes, hulls, local
+descents, the pre-filter and the common group $U$. The two \emph{checkers} import only the standard library and
+nothing from the generator. The certificate checker verifies an arithmetic witness: a certificate is given in lattice
+coordinates, $C=\Z^n$, with a rational $g$ ($F=g\Z^n$), a rational $h$, a kind and a positive form, and the checker
+verifies
+\begin{itemize}
+\item $[C:C\cap F]=[F:C\cap F]=2$;
+\item $h^{\mathsf T}Bh=B$ for every form $B$ of a rational basis of $\mathcal F(g)$, which it computes itself;
+\item that the given positive form lies in $\mathcal F(g)$ and is positive definite;
+\item $hC=F$, and then either $hF=C$ (exchange) or $h^2+h+1=0$ on the whole space and $h(C\cap F)=C\cap F$ (cycle).
+\end{itemize}
+The sample checker rebuilds $I,C,F,P,S$ from $(G,a,b)$ and enumerates \emph{all} isometries $C\to F$ by basis images,
+drawing every column from the complete list of vectors of the required norm; for two sublattices of index $k$ it also
+computes $\Aut(G)$.
+
+\paragraph{Binding.} The rebuild regenerates the modules of every class row in ranks two to five, compares the
+Hermite keys of each row with stored references, and in ranks two to four requires each module to consume exactly one
+certificate, found by its own key. In rank five it tests an exchange for every module of the 190 nonexceptional types
+against a second rational basis of $\mathcal F(g)$. A certificate proves a witness for one module; the exhaustion is
+the generator's output, and the two are kept apart. The key references come from unpruned enumerations that do not use
+the pre-filter (Section~\ref{sec:status}).
+
+\paragraph{Samples and faults.} The package holds 21 literal inputs. Fifteen must pass with their stated
+invariants. Fourteen require isometries. At determinant 280 the required isometry count is instead zero,
+and the sample checks vanishing through its finite cutoff. The proof of equality in all degrees
+uses the Conway--Sloane presentation. The other six inputs must fail, including two nonisometric
+pairs claimed isometric and nonconjugate (at 171 and 99), which a test of nonconjugacy alone would accept.
+The damage suite includes altered certificates, keys, rows, signs, endpoints, transports, residual lists,
+uniqueness counts and the maximal order. Some faults pass the early checks and are caught only downstream.
+
+\paragraph{Level~4 and the published inputs.} The marked-family checks use their own exact lattice routines, written
+separately from the arithmetic programs. The published inputs are handled in two kinds of step, which the receipt
+keeps apart. \emph{Identification} steps establish that the supplied files are the editions of
+Table~\ref{tab:artifacts}: by SHA-256 for \cite{IndexTwo}, and by content for \cite{FollowUp}, recomputing the Git
+tree from the archive bytes; they add no mathematical evidence. \emph{Mathematical} steps then run the published
+verifiers and the census replay, and compare their outputs with the published reports. Replaying a published verifier
+repeats it; it is not an independent proof. Without the archives these steps report ``unrun''. Missing, changed,
+swapped and mislabelled inputs are rejected.
+
+\paragraph{Scope of the replays.} The release checks cover Windows and Linux, including runs from paths
+containing spaces and from outside the package directory. The commands for \texttt{--example},
+\texttt{--level4}, \texttt{--full} and \texttt{--damage} have distinct scopes.
+The external-input tests identified both published archives, ran their verifiers and the determinant-280 checks
+and exercised four positive controls and eleven failure cases. The long census of \cite[Thm.~D]{FollowUp}
+was replayed once on the deposited file of Table~\ref{tab:artifacts} with that release's own code. All six regions
+agreed chunk by chunk with the published replays. The regions at determinant 280 contain exactly one vanishing
+label above Level~1. We rely on the published class lists and the remaining arguments of Theorem~D.
+That run used an earlier offline driver. The current \texttt{--level4 --full-census} issues the same command on
+the same files, and its comparison step reproduced the result from the saved replays. The published verifier
+of \cite{IndexTwo} also reproduced its reference run.
+
+\section{Dependencies}\label{sec:deps}
+
+Table~\ref{tab:artifacts} lists the three artifacts this edition rests on, by role, version, digest and
+availability. In Table~\ref{tab:deps} the third column names the offline check of Section~\ref{sec:cert}: a stage of
+\texttt{reader.py --full} (printed in its output), or a step of \texttt{reader.py --level4} marked [L4]. The last column
+lists what the package does not contain, namely one of the two published archives of Table~\ref{tab:artifacts},
+which the reader supplies.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{>{\raggedright}p{2.2cm}>{\raggedright}p{3.3cm}>{\raggedright}p{6.2cm}>{\raggedright\arraybackslash}p{2.8cm}}
+\toprule
+Artifact & Role & Version and identity & Availability\tabularnewline
+\midrule
+Verification package & offline checks of every statement; the Level~4 route also needs the next two rows &
+this edition, version 1.0.0, folder \texttt{isometric-sublattices-prime-index-1.0.0}; file digests in its
+\texttt{SHA256SUMS} & accompanies the paper\tabularnewline
+\cite{IndexTwo} & \dep{IT}: \cite[Thm.~1.1]{IndexTwo} & version 2026-11-30, \texttt{rank4-index-two-2026-11-30.zip},
+SHA-256 \texttt{9bfaab50c14969e01298a04bfed0d7c62}\newline\texttt{d587d1b78d5eb384388b7889ca72bc3}, 982{,}639 bytes &
+public; DOI 10.5281/zenodo.24702442\tabularnewline
+\cite{FollowUp} & census route: \cite[Thm.~D]{FollowUp} & \emph{lattice-theta} 1.2.0, tagged Git tree
+\texttt{8bbde9ea75cfee3cb6edbd751e8c5bf7bf321880} (566 files), accepted by content. Deposited file
+\texttt{lattice-theta-v1.2.0.zip}, 63{,}779{,}390 bytes, MD5 as published
+\texttt{ff7a4d9bccb8c0809b8896b1a571898e}, SHA-256 \texttt{e1889985d7fb289293b2cb4805f880bd8}\newline
+\texttt{13ae22ad077ef2174ec34064348f23e}; its files are the 566 of the tree & public; DOI 10.5281/zenodo.23547917\tabularnewline
+\bottomrule
+\end{tabular}
+\caption{Artifacts bound to this edition. The package identifies the two published archives before any mathematical
+step; for \cite{FollowUp} it recomputes the Git tree from the archive bytes, so another container of the same tag,
+with different bytes and the same 566 files, is accepted as well. This is content identity, not a mathematical
+rerun.}\label{tab:artifacts}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{>{\raggedright}p{2.6cm}>{\raggedright}p{3.6cm}>{\raggedright}p{4.6cm}>{\raggedright\arraybackslash}p{3.7cm}}
+\toprule
+Claim & Depends on & Offline check & Outside the package\tabularnewline
+\midrule
+Thm.~\ref{thm:primes}, $p\ge7$; ranks 2, 3 & hand proofs of \S\ref{sec:primes}; \dep{C:prime} &
+\texttt{prime\_flag\_five\_minima}; \texttt{samples} & --\tabularnewline
+Thm.~\ref{thm:primes}, $p=2$ & Thm.~\ref{thm:kernel}, \ref{thm:conj}, \ref{thm:five}(1) & as for those & --\tabularnewline
+Thm.~\ref{thm:primemin}(1),(2) & \dep{C:prime}, \dep{C:direct} & \texttt{--example}; \texttt{samples};
+\texttt{prime\_flag\_five\_minima} & --\tabularnewline
+Thm.~\ref{thm:primemin}(3) & \dep{C:flags} & \texttt{prime\_flag\_five\_minima} (flag cover rebuilt) & --\tabularnewline
+Thm.~\ref{thm:primemin}(4) & Thm.~\ref{thm:five}(2),(3) & \texttt{prime\_flag\_five\_minima} (400 audit);
+\texttt{join400} & --\tabularnewline
+Thm.~\ref{thm:kernel} & Lemmas~\ref{lem:E}, \ref{lem:cover}, \ref{lem:N}; \dep{C:types} & \texttt{rebuild} ranks
+2--4 (keys, certificates, checker); \texttt{cert\_check\_standalone}; \texttt{traps} & none; \dep{IT} is an
+independent comparison\tabularnewline
+Thm.~\ref{thm:hier}(1),(2) & Thm.~\ref{thm:kernel} & as above & --\tabularnewline
+Thm.~\ref{thm:hier}(3) & \dep{IT}, \dep{CH}, \dep{C:105} & [L4] reduction, exits, slopes, Level~4 witnesses; with
+the archive, its own verifier & \dep{IT} archive\tabularnewline
+Thm.~\ref{thm:min}(1),(2) & Thm.~\ref{thm:kernel}; \dep{C:L2}, \dep{C:odd} & \texttt{level2\_minima} & --\tabularnewline
+Thm.~\ref{thm:min}(3): 280 & census route: \cite[Thm.~D]{FollowUp} only; second route: Thm.~\ref{thm:kernel},
+\ref{thm:hier}, \ref{thm:min}(1), templates & census route: [L4] with the archive (det-280 certificate, its
+Conway--Sloane presentation, \texttt{--full-census}); second route: this section with [L4] & census route: release
+1.2.0; second route: \dep{IT} archive\tabularnewline
+Thm.~\ref{thm:min}(4): 784, 1600 & \dep{IT}, \dep{C:105}, transport, minima 3, 3, 5 versus 7 & [L4] eleven points,
+transport, minima & \dep{IT} archive\tabularnewline
+Thm.~\ref{thm:five}(1),(5) & certificates; hand proofs of \S\ref{sec:five}; \dep{C:5} & \texttt{samples}, \texttt{examples} & --\tabularnewline
+Thm.~\ref{thm:five}(2) & \dep{C:H5} & \texttt{rebuild} rank 5; \texttt{common\_group\_quotes} & --\tabularnewline
+Thm.~\ref{thm:five}(3) & Thm.~\ref{thm:five}(2), \dep{C:400} & \texttt{prime\_flag\_five\_minima} (400 audit);
+\texttt{join400} & --\tabularnewline
+Thm.~\ref{thm:five}(4) & Thm.~\ref{thm:five}(2) & proof in \S\ref{sec:five} & --\tabularnewline
+Cor.~\ref{cor:det} & Thm.~\ref{thm:kernel}, \dep{IT}, templates & proof in \S\ref{sec:det}; [L4] controls at 5329 and
+1729 & \dep{IT} archive\tabularnewline
+\bottomrule
+\end{tabular}
+\caption{Dependencies and offline checks. A stage name refers to the output of \texttt{reader.py --full}; [L4] marks
+a step of \texttt{reader.py --level4}.}\label{tab:deps}
+\end{table}
+
+The dependencies are acyclic. Theorem~\ref{thm:kernel} uses neither \dep{IT} nor any Level~4 statement. \dep{IT}
+enters only Theorem~\ref{thm:hier}(3), Theorem~\ref{thm:min}(4), Corollary~\ref{cor:det} and the second route to
+Theorem~\ref{thm:min}(3); for these the package checks the hand arguments and the marked families itself and replays
+the published verifier when the reader supplies the archive. Theorem~\ref{thm:five}(2) is the only input to
+Theorem~\ref{thm:five}(3),(4) beyond their own proofs. If \dep{C:H5} failed, parts (3) and (4) would become
+conditional and the example at 400 would remain a valid Level~3 example. If \dep{C:types} failed, the earlier cover
+proof of Theorem~\ref{thm:kernel} through \dep{IT} would still stand. No gap is known.
+
+\paragraph{Two routes to the minimum 280.} Theorem~\ref{thm:min}(3) can be read along either of two routes, which
+share no computation. Neither cites the other: release 1.2.0 of lattice-theta predates \cite{IndexTwo},
+\cite{IndexTwo} cites lattice-theta only for its Example~2.4 (release 1.0.0), and the proof of
+Theorem~\ref{thm:kernel} cites neither.
+
+\emph{Census route.} \cite[Thm.~D]{FollowUp} lists all rank-four isometry classes through determinant 279 and decides
+every vanishing label; the first label above Level~1 is at 280. This route uses neither \dep{IT} nor
+Theorem~\ref{thm:kernel}. The package identifies release 1.2.0 by its content, checks the published det-280
+certificate, shows that its parent and label are the Conway--Sloane pair $(1,4,7,10)$, and replays the census.
+
+\emph{Arithmetic route.} By Theorem~\ref{thm:hier}(1) Level~3 does not occur, and by Theorem~\ref{thm:min}(1) a
+Level~2 label needs $D\ge1156$; both rest on Theorem~\ref{thm:kernel}. By Theorem~\ref{thm:hier}(3), a Level~4 label is
+identified, simultaneously and with its original parent, with a Conway--Sloane label or a 105 label off the exits. Its
+Conway--Sloane parent has $D=k_1k_2k_3k_4$ with positive integers $k_i$, all congruent modulo three, and distinct
+because the label is above Level~1 (Section~\ref{sec:l4}). The least such product is $1\cdot4\cdot7\cdot10=280$; the other two residue classes give $880$
+and $1944$. A 105 label off the exits has $D\ge784$, by the eleven points of Section~\ref{sec:l4}. At $280$ the weights
+$(1,4,7,10)$ are distinct, so the label is Level~4 \cite[Thm.~8]{CH}. This route uses \dep{IT}, \dep{CH}, \dep{C:105} and
+the arithmetic checks, but not the census. It still depends on the published classification \cite[Thm.~1.1]{IndexTwo}
+and on the non-isometry theorem \cite[Thm.~8]{CH}.
+
+\section{Methods, assistance and status}\label{sec:status}
+
+\textbf{Computer and AI assistance.} The mathematics, the programs and this text were developed with substantial
+assistance from AI systems (large language models), working under the author's direction as several separate
+instances that wrote, ran and reviewed one another's work. Every computation was checked by computer in exact integer
+and rational arithmetic. PARI/GP and Sage were used for some group orders, for one implementation's class groups and
+for one replay of witness generation. The verification package of Section~\ref{sec:cert} uses neither.
+The arithmetic tables were compared across implementations as detailed below. For the rank-five
+family, the program here tests short-vector signatures, and direct basis-image enumeration gave the
+same group orders. Neither repetition of a computation nor agreement of programs substitutes for
+checking the mathematical reduction.
+Three descriptive statistics come from a single implementation and are unused in the proofs.
+They are the split of the 1{,}092
+rank-five presentations into 396 with $K\ne K'$, 300 with a cyclic common map and 396 with neither (the totals
+1{,}092 and 396 agree across three implementations), the 120 common exchanges in the six exceptional types, and the
+230 index-three presentations without a common conjugator.
+
+\textbf{Provenance of the arithmetic method.} The classification of isometries between index-two neighbours by
+arithmetic type (Section~\ref{sec:kernel}) was first worked out in an unpublished AI-assisted project note. Every
+step that the proofs of this paper use is given in Sections~\ref{sec:primes} and~\ref{sec:kernel}; the note is not
+cited. One statement of that note is corrected in Section~\ref{sec:five}: a forward map that permutes the three
+lattices $C,F,P$ cyclically need not satisfy a relation $h^2\pm h+I=0$ on the whole space, and replacing an operator
+by its negative changes its order (three or six) without changing its action on lattices.
+
+\textbf{The arithmetic table.} Two implementations of the table of Section~\ref{sec:kernel} were written with a
+different algorithm at each step:
+\begin{itemize}
+\item maximal orders by the round-two multiplier test, checked by brute force;
+\item ideal classes from Minkowski-bounded ideals with explicit equivalence witnesses, not a class-group engine;
+\item local lattices from minimal invariant subspaces of the dual action, not a list of maximal ideals;
+\item the symmetry group as a filtered automorphism group, not built from the CM structure;
+\item witnesses checked on the global lattice.
+\end{itemize}
+The second reproduced all 105 types and 174 class rows, with conductor exponents, local lattice counts, group orders
+and decisions identical row by row; a rerun with local pre-filtering gave the same table. In rank five the same
+engine, with exact local pre-filtering, saturation pruning and characteristic-polynomial subspaces at odd primes
+(cross-checked against brute force wherever that is cheap), gives 196 types, 330 class rows and 23{,}368
+presentations. Of these, 22{,}276 have an exchange, and the other 1{,}092 lie exactly in the six types of
+Theorem~\ref{thm:five}(2), in agreement with two other implementations. The module keys of every class row were
+compared across three enumerations: the pre-filtered one used by the package, an unpruned one that does not use the
+pre-filter, and the frozen lattice lists of the first run. In ranks two to four they agree key for key. In rank five
+the local lists agree at every odd prime of every row and at the prime~2 in 314 of the 330 rows; in the other 16 rows
+the unpruned dyadic search was stopped after 20{,}000 lattices, so there the pre-filter is not compared with it (its
+safety is Lemma~\ref{lem:cover}(3),(5)). These comparisons are within one implementation; the independent evidence is the
+second implementation and the standalone checkers of Section~\ref{sec:cert}.
+
+\textbf{Checks of this edition.} The verification package was assembled for this edition from the earlier
+unpublished offline checks. The earlier package's nine verification steps were rerun with outputs identical byte for
+byte; this repeats the earlier run and is not independent evidence. The release package was then run from a fresh
+folder whose path contains spaces, outside the project tree, with the results stated in Section~\ref{sec:cert}.
+The census replay, the replay of the published verifier of \cite{IndexTwo} and the platform tests are described in Section~\ref{sec:cert}. The non-isometry of the 105 members off the exits on $[-1,7]$ is decided by one search over the whole interval (Section~\ref{sec:l4}); it has been implemented independently more than once, most recently in the package. No human mathematical review of this edition has taken place.
+
+\textbf{What is not claimed.}
+\begin{itemize}
+\item There has been no peer review and no independent human referee report, and no claim of priority or novelty is
+made.
+\item Nothing is claimed about least determinants at primes $p>7$, about composite indices, or about the
+label-deciding programs beyond their tests.
+\item The 30 rank-four presentations without a common exchange are not conjugacy failures: they have a common
+whole-space cycle and $K=K'$. The 396 rank-five and the 230 index-three presentations fail the common-conjugator test.
+All three numbers are statements about the common group $U$ of all metrics of a family, never about a particular
+metric. Failure of a common test alone cannot establish Level~3 or Level~4.
+\item Theorem~\ref{thm:five}(2) is a necessary condition. The descriptive counts within the six exceptional
+types do not give a converse.
+\item Other results of the same project (reciprocal and triple configurations, suspensions, multiplier orders,
+ternary and cyclic labels, families in higher rank) are separate and are not part of this paper.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{CH} J.~M. Cerviño and G.~Hein, The Conway--Sloane tetralattice pairs are non-isometric, \emph{Adv. Math.}
+\textbf{228} (2011), no.~1, 153--166, \url{https://doi.org/10.1016/j.aim.2011.05.016}. Theorem numbers refer to the
+journal version; its Theorem~8 is Theorem~5.1 of the preprint arXiv:0910.2127v1.
+\bibitem{CS} J.~H. Conway and N.~J.~A. Sloane, Four-dimensional lattices with the same theta series, \emph{Internat.
+Math. Res. Notices} 1992, no.~4, 93--96, \url{https://doi.org/10.1155/S1073792892000102}. Read in the authors'
+manuscript version, whose title page identifies this publication.
+\bibitem{IndexTwo} bigjokker, \emph{Four-dimensional lattices with a common index-two sublattice and equal theta
+series}, preprint and verified edition, version 2026-11-30, \url{https://doi.org/10.5281/zenodo.24702442} (all
+versions: \url{https://doi.org/10.5281/zenodo.24702441}). Theorem numbers refer to the preprint
+\texttt{paper/main.pdf} in the archive \texttt{rank4-index-two-2026-11-30.zip}.
+\bibitem{FollowUp} bigjokker, \emph{Rank-four follow-up results: non-isometric coset lattices, the minimum
+counterexample determinant, and the parity property}, file \nolinkurl{papers/rank-four-follow-up-results.md} in
+\emph{Lattice Theta Functions with Half-Integral Characteristics} (\emph{lattice-theta}), releases 1.1.0--1.4.0.
+Section~1 and Theorem~D (Section~4) as in release 1.2.0, \url{https://doi.org/10.5281/zenodo.23547917}; Theorem~S
+and its corollary (Section~7) in release 1.4.0, \url{https://doi.org/10.5281/zenodo.23591503}; all versions:
+\url{https://doi.org/10.5281/zenodo.23002464}.
+\bibitem{LowRank} bigjokker, \emph{Vanishing lattice theta functions with half-integral characteristics} (low-rank and
+root-lattice results), file \nolinkurl{papers/low-rank-and-root-lattice-results.md} in \emph{lattice-theta} release
+1.0.0, \url{https://doi.org/10.5281/zenodo.23002465}.
+\bibitem{Archive23716} bigjokker, \emph{The symmetry converse fails in rank four}, file
+\nolinkurl{papers/rank-four-counterexample.md} in \emph{lattice-theta} release 1.0.0, the same release as
+\cite{LowRank}, \url{https://doi.org/10.5281/zenodo.23002465}.
+\end{thebibliography}
+
+\end{document}

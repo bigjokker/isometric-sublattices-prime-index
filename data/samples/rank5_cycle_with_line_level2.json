@@ -1,0 +1,68 @@
+{
+ "name": "rank5_cycle_with_line_level2",
+ "kind": "pair",
+ "note": "G_1156 (+) <101>, label 01010/10100: every isometry C->F fixes I and cycles C, F, P, but h^2+h+1 != 0 on the whole space (fixed line); Level 2 in rank five",
+ "G": [
+  [
+   4,
+   -2,
+   1,
+   -2,
+   0
+  ],
+  [
+   -2,
+   8,
+   2,
+   -2,
+   0
+  ],
+  [
+   1,
+   2,
+   6,
+   -4,
+   0
+  ],
+  [
+   -2,
+   -2,
+   -4,
+   12,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   101
+  ]
+ ],
+ "a": [
+  0,
+  1,
+  0,
+  1,
+  0
+ ],
+ "b": [
+  1,
+  0,
+  1,
+  0,
+  0
+ ],
+ "aut": [
+  "I"
+ ],
+ "expect": {
+  "det_P": "116756",
+  "valid_label": true,
+  "level": "L2",
+  "iso_C_to_F": 4,
+  "exchanges": 0,
+  "fixing_I": 4,
+  "moving_I": 0
+ }
+}

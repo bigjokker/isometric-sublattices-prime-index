@@ -1,0 +1,118 @@
+{
+ "digest_rule": "sha256 of json.dumps(sorted list of Hermite keys, each a list of integer rows)",
+ "how": "prefiltered = unpruned global enumeration = frozen baseline lattice lists, key for key",
+ "rank": 3,
+ "rows": [
+  {
+   "N": 7,
+   "count": 7,
+   "keys_sha256": "0a7f1a74f16888c2766eb4d444905c44ce7b62075c775b845130b9f91314308a",
+   "row": "x-2 * x^2+3x+4 | classes 0,0"
+  },
+  {
+   "N": 6,
+   "count": 27,
+   "keys_sha256": "9132cab9f0a058c1412e1be64de9d7b5e4bc2875152b3f0ecc118d0cd2f32317",
+   "row": "x-2 * x^2+2x+4 | classes 0,0"
+  },
+  {
+   "N": 5,
+   "count": 5,
+   "keys_sha256": "63361c4fca6606a7832b58455d0ede57c4b7bcfb5b11fd2d25aa7cb5645fec87",
+   "row": "x-2 * x^2+1x+4 | classes 0,0"
+  },
+  {
+   "N": 5,
+   "count": 5,
+   "keys_sha256": "c7b910a1e4dc9139aeb05220f0ca36b06624bfda7adc90043192dda64439b50a",
+   "row": "x-2 * x^2+1x+4 | classes 0,1"
+  },
+  {
+   "N": 4,
+   "count": 14,
+   "keys_sha256": "898f4d79ba5b75f733b544007df6e359c2e0ed85683cf9d9a4cb34941aa170ec",
+   "row": "x-2 * x^2+4 | classes 0,0"
+  },
+  {
+   "N": 3,
+   "count": 3,
+   "keys_sha256": "31b81fd27bf2db35fe446cbc6672b721051eb519c4c1c3120bf162833a0a0794",
+   "row": "x-2 * x^2-1x+4 | classes 0,0"
+  },
+  {
+   "N": 3,
+   "count": 3,
+   "keys_sha256": "90c580a28fcd4ca8b52c3dc8a211457648dd407c9bb98e5e2803f70f5b41d624",
+   "row": "x-2 * x^2-1x+4 | classes 0,1"
+  },
+  {
+   "N": 2,
+   "count": 9,
+   "keys_sha256": "889f342fae3cb0962e0677fa14daecd46eb5bdb7690212a3331c9e45b24ad8bb",
+   "row": "x-2 * x^2-2x+4 | classes 0,0"
+  },
+  {
+   "N": 1,
+   "count": 1,
+   "keys_sha256": "e701d9fcd38e6ccfdaba7ea31feb7ba1b83a974b31e857e5940b6fb1800445b1",
+   "row": "x-2 * x^2-3x+4 | classes 0,0"
+  },
+  {
+   "N": 1,
+   "count": 1,
+   "keys_sha256": "e701d9fcd38e6ccfdaba7ea31feb7ba1b83a974b31e857e5940b6fb1800445b1",
+   "row": "x+2 * x^2+3x+4 | classes 0,0"
+  },
+  {
+   "N": 2,
+   "count": 9,
+   "keys_sha256": "889f342fae3cb0962e0677fa14daecd46eb5bdb7690212a3331c9e45b24ad8bb",
+   "row": "x+2 * x^2+2x+4 | classes 0,0"
+  },
+  {
+   "N": 3,
+   "count": 3,
+   "keys_sha256": "901feba6a03b926c1ba7f04167157952dd6cd498e10fed61232a68a99d2e3933",
+   "row": "x+2 * x^2+1x+4 | classes 0,0"
+  },
+  {
+   "N": 3,
+   "count": 3,
+   "keys_sha256": "901feba6a03b926c1ba7f04167157952dd6cd498e10fed61232a68a99d2e3933",
+   "row": "x+2 * x^2+1x+4 | classes 0,1"
+  },
+  {
+   "N": 4,
+   "count": 14,
+   "keys_sha256": "898f4d79ba5b75f733b544007df6e359c2e0ed85683cf9d9a4cb34941aa170ec",
+   "row": "x+2 * x^2+4 | classes 0,0"
+  },
+  {
+   "N": 5,
+   "count": 5,
+   "keys_sha256": "c7b910a1e4dc9139aeb05220f0ca36b06624bfda7adc90043192dda64439b50a",
+   "row": "x+2 * x^2-1x+4 | classes 0,0"
+  },
+  {
+   "N": 5,
+   "count": 5,
+   "keys_sha256": "968d1ee0ffd27cad28556637c812f79cdcd2f01771f865442e95cafcee374755",
+   "row": "x+2 * x^2-1x+4 | classes 0,1"
+  },
+  {
+   "N": 6,
+   "count": 27,
+   "keys_sha256": "9d7f2320d646b976d67de3a0945de441af815af77e0b3bce755f99ce3bf6b0b1",
+   "row": "x+2 * x^2-2x+4 | classes 0,0"
+  },
+  {
+   "N": 7,
+   "count": 7,
+   "keys_sha256": "29c99576c874ae26b3f48646c0d4777d019d4bf0d31c47af7020986d11c1b1a2",
+   "row": "x+2 * x^2-3x+4 | classes 0,0"
+  }
+ ],
+ "source_file": "KEYS_rank3.json",
+ "source_sha256": "5f69128fa44bcaeb63d19ddc4e1cdd615fc7fc8e4fdce6f46c674c30ee4d21ad",
+ "total": 148
+}

@@ -1,0 +1,58 @@
+{
+ "G": [
+  [
+   4,
+   -2,
+   1,
+   -2
+  ],
+  [
+   -2,
+   8,
+   2,
+   -2
+  ],
+  [
+   1,
+   2,
+   6,
+   -4
+  ],
+  [
+   -2,
+   -2,
+   -4,
+   12
+  ]
+ ],
+ "a": [
+  0,
+  1,
+  0,
+  1
+ ],
+ "aut": [
+  "P",
+  "I"
+ ],
+ "b": [
+  1,
+  0,
+  1,
+  0
+ ],
+ "coset_cap": 40,
+ "expect": {
+  "aut_I": 12,
+  "aut_P": 2,
+  "det_P": "1156",
+  "exchanges": 0,
+  "fixing_I": 2,
+  "iso_C_to_F": 2,
+  "level": "L2",
+  "signed_shells_zero_through_cap": true
+ },
+ "kind": "pair",
+ "name": "rank4_det1156_level2",
+ "note": "Least determinant of a Level 2 zero on an integral rank-four parent (det 1156)."
+}

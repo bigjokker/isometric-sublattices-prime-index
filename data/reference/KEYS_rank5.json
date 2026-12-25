@@ -1,0 +1,1990 @@
+{
+"digest_rule": "sha256 of json.dumps(sorted list of Hermite keys, each a list of integer rows)",
+"how": "prefiltered; pruned = unpruned local lists at every prime on 314 of 330 rows (11008 presentations); on 16 rows an unpruned local search passed 20000 lattices and was stopped (not compared there); global unpruned streamed check on 230 rows (1424 presentations), cap 5000 combinations",
+"rank": 5,
+"rows": [
+{
+"N": 7,
+"count": 343,
+"keys_sha256": "2cc0387e01e6bdf5bed4e568daa2e41136c839d3bb0bd132291fe6ac9b3103d7",
+"row": "x-2 * x-2 * x-2 * x^2+3x+4 | classes 0,0"
+},
+{
+"N": 6,
+"count": 1215,
+"keys_sha256": "0491eb1e3cdefcd4614455683a2b44f3e63a22e8b42be51433dd1713c343bfd6",
+"row": "x-2 * x-2 * x-2 * x^2+2x+4 | classes 0,0"
+},
+{
+"N": 5,
+"count": 125,
+"keys_sha256": "76866e962de1ffcb7c3ed003b6381b9b0565f873117f205104b3679299b85ae1",
+"row": "x-2 * x-2 * x-2 * x^2+1x+4 | classes 0,0"
+},
+{
+"N": 5,
+"count": 125,
+"keys_sha256": "fd41e26478a031695276db6eb8c7034d5bb0b18eb5e14d4d3bda27ed23e1d7ba",
+"row": "x-2 * x-2 * x-2 * x^2+1x+4 | classes 0,1"
+},
+{
+"N": 4,
+"count": 296,
+"keys_sha256": "29bb9212e2f9c9679c8ad9a402ef07bf00004a8530c90844332f5a5aa4aa8f8e",
+"row": "x-2 * x-2 * x-2 * x^2+4 | classes 0,0"
+},
+{
+"N": 3,
+"count": 27,
+"keys_sha256": "604b3afa83a61ee901b70eec8a56f3a39c5595e3a1a3f36bd1e16e69a1e6ab05",
+"row": "x-2 * x-2 * x-2 * x^2-1x+4 | classes 0,0"
+},
+{
+"N": 3,
+"count": 27,
+"keys_sha256": "2247ac90f0e2ffcaf8118ee969b646666b550a8c122b4280f1a3f12dfb476361",
+"row": "x-2 * x-2 * x-2 * x^2-1x+4 | classes 0,1"
+},
+{
+"N": 2,
+"count": 45,
+"keys_sha256": "7f9d1fa15087fa03ff4545a50f2525c01da25f5b81b456fe82cae4e8ff5210b3",
+"row": "x-2 * x-2 * x-2 * x^2-2x+4 | classes 0,0"
+},
+{
+"N": 1,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x-2 * x-2 * x-2 * x^2-3x+4 | classes 0,0"
+},
+{
+"N": 28,
+"count": 196,
+"keys_sha256": "de2011b6f21f77a6f539e44df42a20f2e8bd8b45b3ad8c5f554c9f241e00fdec",
+"row": "x-2 * x-2 * x+2 * x^2+3x+4 | classes 0,0,0"
+},
+{
+"N": 24,
+"count": 2052,
+"keys_sha256": "aa4e996281b87d0349a91941abf2e48f2f6a12bb039bcbf0ae97a5adcd86ed7e",
+"row": "x-2 * x-2 * x+2 * x^2+2x+4 | classes 0,0,0"
+},
+{
+"N": 60,
+"count": 300,
+"keys_sha256": "0afcbe2be51ce0ea9c8177053e54dca2a5dd7e2e28be1ba738ef48c677d5573f",
+"row": "x-2 * x-2 * x+2 * x^2+1x+4 | classes 0,0,0"
+},
+{
+"N": 60,
+"count": 300,
+"keys_sha256": "8e566eeadfd63e29d5f4ec8b1857d5b7dcb0b0eff47b857eca9ec7570efecea7",
+"row": "x-2 * x-2 * x+2 * x^2+1x+4 | classes 0,0,1"
+},
+{
+"N": 16,
+"count": 1568,
+"keys_sha256": "2dcdea1cae3534e7f41416edd095ab5db40f130a7a8a163cc764769cfe709209",
+"row": "x-2 * x-2 * x+2 * x^2+4 | classes 0,0,0"
+},
+{
+"N": 60,
+"count": 180,
+"keys_sha256": "b9e2f0d5ebd510ca3704ff3406423ddb7e7b2ca3096326fe061535d6b7b92240",
+"row": "x-2 * x-2 * x+2 * x^2-1x+4 | classes 0,0,0"
+},
+{
+"N": 60,
+"count": 180,
+"keys_sha256": "ef20421f1d6f6b600d87006f7be4b1d315cac919a3d7ca111f39b40d0376f72b",
+"row": "x-2 * x-2 * x+2 * x^2-1x+4 | classes 0,0,1"
+},
+{
+"N": 24,
+"count": 684,
+"keys_sha256": "487c16abe88cd0b6cd2b7ceb5ef15a23b9807419b636402b6636b36b8580ea95",
+"row": "x-2 * x-2 * x+2 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 28,
+"count": 28,
+"keys_sha256": "2fa8c5c56f1503a460c99c04e50aac10ba4fb5856bb272657807a31adc093954",
+"row": "x-2 * x-2 * x+2 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 28,
+"count": 28,
+"keys_sha256": "8cf00f590195e817b9b4e6466ddedbe0a66d4d9e6a96d9eddbd9cab846a5404e",
+"row": "x-2 * x+2 * x+2 * x^2+3x+4 | classes 0,0,0"
+},
+{
+"N": 24,
+"count": 684,
+"keys_sha256": "f1a9fcd0983396571643ec32f6e3a4ea132a67be66cf4b5165f004090386ec1a",
+"row": "x-2 * x+2 * x+2 * x^2+2x+4 | classes 0,0,0"
+},
+{
+"N": 60,
+"count": 180,
+"keys_sha256": "c302f4418522c1981f608f156e8c2be01b0c0b2608e7acae633d425782a30088",
+"row": "x-2 * x+2 * x+2 * x^2+1x+4 | classes 0,0,0"
+},
+{
+"N": 60,
+"count": 180,
+"keys_sha256": "e0d67eee16abfbd9105af34137244f51a97d59c17675e1beecdac885dffde429",
+"row": "x-2 * x+2 * x+2 * x^2+1x+4 | classes 0,0,1"
+},
+{
+"N": 16,
+"count": 1568,
+"keys_sha256": "a90edf95284cc69941118d245174a20610688f4579932b1845ba682ccc82a3ba",
+"row": "x-2 * x+2 * x+2 * x^2+4 | classes 0,0,0"
+},
+{
+"N": 60,
+"count": 300,
+"keys_sha256": "b2525821f078aa6dce243228e3ad41cf0e036d0a0727433f7b4fbfdc9011c7eb",
+"row": "x-2 * x+2 * x+2 * x^2-1x+4 | classes 0,0,0"
+},
+{
+"N": 60,
+"count": 300,
+"keys_sha256": "d86e8e40ddbe8beced90f1bc90248f5fbefda5b33e4b244aa7421cde52d6db5f",
+"row": "x-2 * x+2 * x+2 * x^2-1x+4 | classes 0,0,1"
+},
+{
+"N": 24,
+"count": 2052,
+"keys_sha256": "a05e6a0e05208c1c6f322ea4e44db20d622c340b86de2f749db1c1f9d33a543c",
+"row": "x-2 * x+2 * x+2 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 28,
+"count": 196,
+"keys_sha256": "e716bfc91e578f7ee5e3234dc8b2f9aea76997bbd9258cad07e3a13bf4d908f5",
+"row": "x-2 * x+2 * x+2 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+3x+4 * x^2+3x+4 | classes 0,0"
+},
+{
+"N": 42,
+"count": 21,
+"keys_sha256": "87bcb19f5e28b00f74303a04a803ee744a746253a6434803ca5265b4cbe276b3",
+"row": "x-2 * x^2+3x+4 * x^2+2x+4 | classes 0,0,0"
+},
+{
+"N": 70,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+3x+4 * x^2+1x+4 | classes 0,0,0"
+},
+{
+"N": 70,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+3x+4 * x^2+1x+4 | classes 0,0,1"
+},
+{
+"N": 84,
+"count": 126,
+"keys_sha256": "93c2de0f4a364d7c6ba31b8b4f4ee2459dc467b8ea7df5f8a5a1a2ab02aceb09",
+"row": "x-2 * x^2+3x+4 * x^2+4 | classes 0,0,0"
+},
+{
+"N": 84,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+3x+4 * x^2-1x+4 | classes 0,0,0"
+},
+{
+"N": 84,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+3x+4 * x^2-1x+4 | classes 0,0,1"
+},
+{
+"N": 70,
+"count": 175,
+"keys_sha256": "dd62b2656c08e8d93f2959fa16d509dfacf022e8290265fe15bd084100ebf86f",
+"row": "x-2 * x^2+3x+4 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 42,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+3x+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 6,
+"count": 405,
+"keys_sha256": "d7edd8c46ff688b4b99eacf89a0c5965263902de57c35c5bdba072d1a08453e8",
+"row": "x-2 * x^2+2x+4 * x^2+2x+4 | classes 0,0"
+},
+{
+"N": 30,
+"count": 15,
+"keys_sha256": "5878172d1a7722b7b0650546a92497aa056f8f7b0c1543687dbf1813fa356213",
+"row": "x-2 * x^2+2x+4 * x^2+1x+4 | classes 0,0,0"
+},
+{
+"N": 30,
+"count": 15,
+"keys_sha256": "b0b25b75128d6e94aa002a9f6090613ad03175531cfef98f77c1fef5b1cc17aa",
+"row": "x-2 * x^2+2x+4 * x^2+1x+4 | classes 0,0,1"
+},
+{
+"N": 24,
+"count": 438,
+"keys_sha256": "521d62b899eedc63a010aa2f3e3844fa4f69b5a888757de841d88683e458885d",
+"row": "x-2 * x^2+2x+4 * x^2+4 | classes 0,0,0"
+},
+{
+"N": 18,
+"count": 81,
+"keys_sha256": "7647882bdc96477d2ef6e92931143be11f7a3f75b6f0dee857afcda50311505d",
+"row": "x-2 * x^2+2x+4 * x^2-1x+4 | classes 0,0,0"
+},
+{
+"N": 18,
+"count": 81,
+"keys_sha256": "3da4645abf0990e30201fda4c65122c1325369c645aa940b8267e92e733c0437",
+"row": "x-2 * x^2+2x+4 * x^2-1x+4 | classes 0,0,1"
+},
+{
+"N": 24,
+"count": 972,
+"keys_sha256": "fb9cfb83d75163b9f54049b47793eeeea4ff9a6de950e75c1a8c87bd8439c12b",
+"row": "x-2 * x^2+2x+4 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 30,
+"count": 75,
+"keys_sha256": "08e0d62ff9415393329cea28e70c529f1bd39799eac5f8548bdc3db8e6928249",
+"row": "x-2 * x^2+2x+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+1x+4 * x^2+1x+4 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+1x+4 * x^2+1x+4 | classes 0,1"
+},
+{
+"N": 20,
+"count": 10,
+"keys_sha256": "2f58e8e34e6bfa40b63b5f8a4ecb81a004c0df069b65711a7e6eceebc3f83993",
+"row": "x-2 * x^2+1x+4 * x^2+4 | classes 0,0,0"
+},
+{
+"N": 20,
+"count": 10,
+"keys_sha256": "c930d85bb1732b5a4bec452051506cd8d041c8c2b975d89cb416fad13df5d974",
+"row": "x-2 * x^2+1x+4 * x^2+4 | classes 0,1,0"
+},
+{
+"N": 30,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+1x+4 * x^2-1x+4 | classes 0,0,0"
+},
+{
+"N": 30,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+1x+4 * x^2-1x+4 | classes 0,0,1"
+},
+{
+"N": 30,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+1x+4 * x^2-1x+4 | classes 0,1,0"
+},
+{
+"N": 30,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+1x+4 * x^2-1x+4 | classes 0,1,1"
+},
+{
+"N": 30,
+"count": 45,
+"keys_sha256": "fb19d6a256798a684cee9e97943f08eb04594fc7eaff66146d10ec3daac45e89",
+"row": "x-2 * x^2+1x+4 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 30,
+"count": 45,
+"keys_sha256": "c3ddac064b0d9ee653b9ee2e7f5204910b2f67ef0c25954f4bb5d6b263e79f83",
+"row": "x-2 * x^2+1x+4 * x^2-2x+4 | classes 0,1,0"
+},
+{
+"N": 20,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+1x+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 20,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2+1x+4 * x^2-3x+4 | classes 0,1,0"
+},
+{
+"N": 4,
+"count": 156,
+"keys_sha256": "9286f2869595d1a1c9e53a2eef034192579a0874728b8e55c618c3438c68d4f9",
+"row": "x-2 * x^2+4 * x^2+4 | classes 0,0"
+},
+{
+"N": 12,
+"count": 6,
+"keys_sha256": "4d7b875891ca7466a436e4830c425bcf2108f6b626df994d2de4146e652b2b7f",
+"row": "x-2 * x^2+4 * x^2-1x+4 | classes 0,0,0"
+},
+{
+"N": 12,
+"count": 6,
+"keys_sha256": "d22118d78d5f328fc92927352466b11b19f9e734343c3c477e1d18976a36d032",
+"row": "x-2 * x^2+4 * x^2-1x+4 | classes 0,0,1"
+},
+{
+"N": 8,
+"count": 146,
+"keys_sha256": "2840eb0af10b2fcec3272be83c0a4cef2ebb59cb685cccdd118c34e8787e0bfe",
+"row": "x-2 * x^2+4 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 12,
+"count": 18,
+"keys_sha256": "1a04a957cf60bcf1161e12c2bff707adcf57a0d06d750f9c5bc37acab8a5fffe",
+"row": "x-2 * x^2+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2-1x+4 * x^2-1x+4 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2-1x+4 * x^2-1x+4 | classes 0,1"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "4b9f6687e7f2395c0eb3380a1d82417e4ec197c5bf6b75b8ecc74ff39bc7c5f0",
+"row": "x-2 * x^2-1x+4 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "40cb7ec24c573fd8e49997db91e3312728fae2b25dddb5eb4e7f5b7dae745b4a",
+"row": "x-2 * x^2-1x+4 * x^2-2x+4 | classes 0,1,0"
+},
+{
+"N": 6,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2-1x+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 6,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2-1x+4 * x^2-3x+4 | classes 0,1,0"
+},
+{
+"N": 2,
+"count": 45,
+"keys_sha256": "56ae86adf73586a2b1bedf9618299f5fdb87413a6a07bbd79d522cbd77b51bfa",
+"row": "x-2 * x^2-2x+4 * x^2-2x+4 | classes 0,0"
+},
+{
+"N": 2,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x-2 * x^2-2x+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^2-3x+4 * x^2-3x+4 | classes 0,0"
+},
+{
+"N": 41,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+5x^3+13x^2+20x+16 | classes 0,0"
+},
+{
+"N": 33,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+4x^3+9x^2+16x+16 | classes 0,0"
+},
+{
+"N": 33,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+4x^3+9x^2+16x+16 | classes 0,1"
+},
+{
+"N": 34,
+"count": 17,
+"keys_sha256": "3e8bd1b32581ce53dec6322203c45e9ab3f78bef4c202af7b309475c35a4d1d8",
+"row": "x-2 * x^4+4x^3+10x^2+16x+16 | classes 0,0"
+},
+{
+"N": 25,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+3x^3+5x^2+12x+16 | classes 0,0"
+},
+{
+"N": 26,
+"count": 13,
+"keys_sha256": "e1f1c0501f382ba74720924b2d7ad1d8026a794c396b73354b265ad0c6f64e3c",
+"row": "x-2 * x^4+3x^3+6x^2+12x+16 | classes 0,0"
+},
+{
+"N": 27,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+3x^3+7x^2+12x+16 | classes 0,0"
+},
+{
+"N": 27,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+3x^3+7x^2+12x+16 | classes 0,1"
+},
+{
+"N": 29,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+3x^3+9x^2+12x+16 | classes 0,0"
+},
+{
+"N": 29,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+3x^3+9x^2+12x+16 | classes 0,1"
+},
+{
+"N": 34,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+2x^3+1x^2+8x+16 | classes 0,0"
+},
+{
+"N": 18,
+"count": 45,
+"keys_sha256": "5fcdb85b4e9df5ffb00beaebd128bdc05c66ac58557b7049f1621f3f10bdaeb8",
+"row": "x-2 * x^4+2x^3+2x^2+8x+16 | classes 0,0"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+2x^3+3x^2+8x+16 | classes 0,0"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+2x^3+3x^2+8x+16 | classes 0,1"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+2x^3+3x^2+8x+16 | classes 0,2"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+2x^3+3x^2+8x+16 | classes 0,3"
+},
+{
+"N": 20,
+"count": 525,
+"keys_sha256": "7c922f69bd27afb0aa6162fdb1214a216e94bbf0f780a1e6d00e2cf27db5da1a",
+"row": "x-2 * x^4+2x^3+4x^2+8x+16 | classes 0,0"
+},
+{
+"N": 22,
+"count": 11,
+"keys_sha256": "abdee768b0d652b33b1853c63c7b3a662ee314686b25d12a9f860df9812a962a",
+"row": "x-2 * x^4+2x^3+6x^2+8x+16 | classes 0,0"
+},
+{
+"N": 22,
+"count": 11,
+"keys_sha256": "2b3b434bc8a495a0d023ed2512f9babd4c4bd0a50201e999fe60bbb793ca4e3e",
+"row": "x-2 * x^4+2x^3+6x^2+8x+16 | classes 0,1"
+},
+{
+"N": 23,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+2x^3+7x^2+8x+16 | classes 0,0"
+},
+{
+"N": 23,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+2x^3+7x^2+8x+16 | classes 0,1"
+},
+{
+"N": 23,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+2x^3+7x^2+8x+16 | classes 0,2"
+},
+{
+"N": 23,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+2x^3+7x^2+8x+16 | classes 0,3"
+},
+{
+"N": 9,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3-3x^2+4x+16 | classes 0,0"
+},
+{
+"N": 10,
+"count": 5,
+"keys_sha256": "3d64d02ed2dd36f6079544db5aec8287a68d69f4d254bfce21c4002c502fe32b",
+"row": "x-2 * x^4+1x^3-2x^2+4x+16 | classes 0,0"
+},
+{
+"N": 11,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3-1x^2+4x+16 | classes 0,0"
+},
+{
+"N": 11,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3-1x^2+4x+16 | classes 0,1"
+},
+{
+"N": 12,
+"count": 6,
+"keys_sha256": "b58ab88b1ef7288184ed93410e8ae2f4367bf720ae3dabd03b6c2c4f894eb24a",
+"row": "x-2 * x^4+1x^3+0x^2+4x+16 | classes 0,0"
+},
+{
+"N": 12,
+"count": 6,
+"keys_sha256": "b84856a400ec9c98b0bdc6be90d3ea149acaf557cf588eac73611cddf310d825",
+"row": "x-2 * x^4+1x^3+0x^2+4x+16 | classes 0,1"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3+1x^2+4x+16 | classes 0,0"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3+1x^2+4x+16 | classes 0,1"
+},
+{
+"N": 15,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3+3x^2+4x+16 | classes 0,0"
+},
+{
+"N": 15,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3+3x^2+4x+16 | classes 0,1"
+},
+{
+"N": 15,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3+3x^2+4x+16 | classes 0,2"
+},
+{
+"N": 15,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3+3x^2+4x+16 | classes 0,3"
+},
+{
+"N": 16,
+"count": 24,
+"keys_sha256": "fb0e0c844fb304aca995548bea14330ec055de97b635afe61070dbff5eb33406",
+"row": "x-2 * x^4+1x^3+4x^2+4x+16 | classes 0,0"
+},
+{
+"N": 51,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3+5x^2+4x+16 | classes 0,0"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3+7x^2+4x+16 | classes 0,0"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+1x^3+7x^2+4x+16 | classes 0,1"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3-7x^2+0x+16 | classes 0,0"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3-7x^2+0x+16 | classes 0,1"
+},
+{
+"N": 2,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x-2 * x^4+0x^3-6x^2+0x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3-5x^2+0x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3-5x^2+0x+16 | classes 0,1"
+},
+{
+"N": 4,
+"count": 93,
+"keys_sha256": "43bad60ba49a035d607d4f72d898b549af8cb34f3467930f7cfa3b31bf9b4b96",
+"row": "x-2 * x^4+0x^3-4x^2+0x+16 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3-3x^2+0x+16 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3-3x^2+0x+16 | classes 0,1"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3-3x^2+0x+16 | classes 0,2"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3-3x^2+0x+16 | classes 0,3"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "2f71ce7170e57171fd95b781e44c89324b38a71cf1510c30b2bc78ac1afea845",
+"row": "x-2 * x^4+0x^3-2x^2+0x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "1141d6965a52b324fe90da94c2fe72107b80c0fce5f17aadccdde2be08f32738",
+"row": "x-2 * x^4+0x^3-2x^2+0x+16 | classes 0,1"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "00e1b211efa07eec16e3ac280b06b9fa8eeb80be78401c5d66abb48c56e83d45",
+"row": "x-2 * x^4+0x^3-2x^2+0x+16 | classes 0,2"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "88a70b07823dfcb73186652fa66aad6c925df2fa6bc1b8366f2fe2f3bda437c6",
+"row": "x-2 * x^4+0x^3-2x^2+0x+16 | classes 0,3"
+},
+{
+"N": 8,
+"count": 166,
+"keys_sha256": "711d5fc68fdd19581dc1f66537acee42dc923fb6582648a0f7b026168639a9ac",
+"row": "x-2 * x^4+0x^3+0x^2+0x+16 | classes 0,0"
+},
+{
+"N": 9,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3+1x^2+0x+16 | classes 0,0"
+},
+{
+"N": 10,
+"count": 5,
+"keys_sha256": "25b6bda0fe540196adaeb48c1b1c81d0926ec0bd1c5dfa9b9520c3042a5fc9f7",
+"row": "x-2 * x^4+0x^3+2x^2+0x+16 | classes 0,0"
+},
+{
+"N": 10,
+"count": 5,
+"keys_sha256": "2927f2310bf0d13eee07d3286b976bda493747234d4b26df5f6fe24e5ba662a3",
+"row": "x-2 * x^4+0x^3+2x^2+0x+16 | classes 0,1"
+},
+{
+"N": 22,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3+3x^2+0x+16 | classes 0,0"
+},
+{
+"N": 22,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3+3x^2+0x+16 | classes 0,1"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3+5x^2+0x+16 | classes 0,0"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3+5x^2+0x+16 | classes 0,1"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3+5x^2+0x+16 | classes 0,2"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4+0x^3+5x^2+0x+16 | classes 0,3"
+},
+{
+"N": 14,
+"count": 7,
+"keys_sha256": "89103b017545f97076303d5f28b943edd7c95027acda82d14fa7d7bb215ab943",
+"row": "x-2 * x^4+0x^3+6x^2+0x+16 | classes 0,0"
+},
+{
+"N": 14,
+"count": 7,
+"keys_sha256": "20e5a7bef18900146b412abfda889ce1e73adbf6804d402685ecbc94af5cb5f3",
+"row": "x-2 * x^4+0x^3+6x^2+0x+16 | classes 0,1"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3-3x^2-4x+16 | classes 0,0"
+},
+{
+"N": 2,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x-2 * x^4-1x^3-2x^2-4x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3-1x^2-4x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3-1x^2-4x+16 | classes 0,1"
+},
+{
+"N": 4,
+"count": 2,
+"keys_sha256": "c2c0389aae25ef3456cf5000e1b2bd35a6f580ae9a6cd4a2f96a9b86d97254fb",
+"row": "x-2 * x^4-1x^3+0x^2-4x+16 | classes 0,0"
+},
+{
+"N": 4,
+"count": 2,
+"keys_sha256": "c2c0389aae25ef3456cf5000e1b2bd35a6f580ae9a6cd4a2f96a9b86d97254fb",
+"row": "x-2 * x^4-1x^3+0x^2-4x+16 | classes 0,1"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3+1x^2-4x+16 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3+1x^2-4x+16 | classes 0,1"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3+3x^2-4x+16 | classes 0,0"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3+3x^2-4x+16 | classes 0,1"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3+3x^2-4x+16 | classes 0,2"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3+3x^2-4x+16 | classes 0,3"
+},
+{
+"N": 8,
+"count": 12,
+"keys_sha256": "73a01b4597295cc42c1aa5c61945fc50634affe02bdff5b4cdac3a7b1a2d33c4",
+"row": "x-2 * x^4-1x^3+4x^2-4x+16 | classes 0,0"
+},
+{
+"N": 9,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3+5x^2-4x+16 | classes 0,0"
+},
+{
+"N": 11,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3+7x^2-4x+16 | classes 0,0"
+},
+{
+"N": 11,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-1x^3+7x^2-4x+16 | classes 0,1"
+},
+{
+"N": 2,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-2x^3+1x^2-8x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 5,
+"keys_sha256": "eeffe88402b6056ecb2cf5a9ecf3eb830e23373ae4fcddf2f5fc4b1229380c9d",
+"row": "x-2 * x^4-2x^3+2x^2-8x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-2x^3+3x^2-8x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-2x^3+3x^2-8x+16 | classes 0,1"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-2x^3+3x^2-8x+16 | classes 0,2"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-2x^3+3x^2-8x+16 | classes 0,3"
+},
+{
+"N": 4,
+"count": 105,
+"keys_sha256": "ccf2cbeb8e4595b7908524d449478c87ddc4a0e573d94726a2ebb8199dfdffa4",
+"row": "x-2 * x^4-2x^3+4x^2-8x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "2f71ce7170e57171fd95b781e44c89324b38a71cf1510c30b2bc78ac1afea845",
+"row": "x-2 * x^4-2x^3+6x^2-8x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "ac26b405ada9a6d4c93d3d291816917b918a99d3365601c999543abd44c4fb77",
+"row": "x-2 * x^4-2x^3+6x^2-8x+16 | classes 0,1"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-2x^3+7x^2-8x+16 | classes 0,0"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-2x^3+7x^2-8x+16 | classes 0,1"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-2x^3+7x^2-8x+16 | classes 0,2"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-2x^3+7x^2-8x+16 | classes 0,3"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-3x^3+5x^2-12x+16 | classes 0,0"
+},
+{
+"N": 2,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x-2 * x^4-3x^3+6x^2-12x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-3x^3+7x^2-12x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-3x^3+7x^2-12x+16 | classes 0,1"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-3x^3+9x^2-12x+16 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-3x^3+9x^2-12x+16 | classes 0,1"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-4x^3+9x^2-16x+16 | classes 0,0"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-4x^3+9x^2-16x+16 | classes 0,1"
+},
+{
+"N": 2,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x-2 * x^4-4x^3+10x^2-16x+16 | classes 0,0"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x-2 * x^4-5x^3+13x^2-20x+16 | classes 0,0"
+},
+{
+"N": 1,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x+2 * x+2 * x+2 * x^2+3x+4 | classes 0,0"
+},
+{
+"N": 2,
+"count": 45,
+"keys_sha256": "7f9d1fa15087fa03ff4545a50f2525c01da25f5b81b456fe82cae4e8ff5210b3",
+"row": "x+2 * x+2 * x+2 * x^2+2x+4 | classes 0,0"
+},
+{
+"N": 3,
+"count": 27,
+"keys_sha256": "806a4fa86ef13995e755aa0c8cb85f1a432ae53b88cf39528bdbc25f9fcc7a1d",
+"row": "x+2 * x+2 * x+2 * x^2+1x+4 | classes 0,0"
+},
+{
+"N": 3,
+"count": 27,
+"keys_sha256": "806a4fa86ef13995e755aa0c8cb85f1a432ae53b88cf39528bdbc25f9fcc7a1d",
+"row": "x+2 * x+2 * x+2 * x^2+1x+4 | classes 0,1"
+},
+{
+"N": 4,
+"count": 296,
+"keys_sha256": "29bb9212e2f9c9679c8ad9a402ef07bf00004a8530c90844332f5a5aa4aa8f8e",
+"row": "x+2 * x+2 * x+2 * x^2+4 | classes 0,0"
+},
+{
+"N": 5,
+"count": 125,
+"keys_sha256": "fd41e26478a031695276db6eb8c7034d5bb0b18eb5e14d4d3bda27ed23e1d7ba",
+"row": "x+2 * x+2 * x+2 * x^2-1x+4 | classes 0,0"
+},
+{
+"N": 5,
+"count": 125,
+"keys_sha256": "21c430a9c25d3fdf9305ced670b2a207909c2696b9434bcde98dbf6170d7c1b8",
+"row": "x+2 * x+2 * x+2 * x^2-1x+4 | classes 0,1"
+},
+{
+"N": 6,
+"count": 1215,
+"keys_sha256": "3b107c8074add4e4b3f2d23b24b24dc76e4a30b5aaf8924c558d30a267c6dcba",
+"row": "x+2 * x+2 * x+2 * x^2-2x+4 | classes 0,0"
+},
+{
+"N": 7,
+"count": 343,
+"keys_sha256": "f154d4995b6df3e80c3b8fc22e7128304b62f5f2466d2ecee2de314d20831c10",
+"row": "x+2 * x+2 * x+2 * x^2-3x+4 | classes 0,0"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+3x+4 * x^2+3x+4 | classes 0,0"
+},
+{
+"N": 2,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x+2 * x^2+3x+4 * x^2+2x+4 | classes 0,0,0"
+},
+{
+"N": 6,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+3x+4 * x^2+1x+4 | classes 0,0,0"
+},
+{
+"N": 6,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+3x+4 * x^2+1x+4 | classes 0,0,1"
+},
+{
+"N": 12,
+"count": 18,
+"keys_sha256": "2239da715c5dc6d87a987c70777172458e26ffcf7f32b2af48b02f0cf466119d",
+"row": "x+2 * x^2+3x+4 * x^2+4 | classes 0,0,0"
+},
+{
+"N": 20,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+3x+4 * x^2-1x+4 | classes 0,0,0"
+},
+{
+"N": 20,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+3x+4 * x^2-1x+4 | classes 0,0,1"
+},
+{
+"N": 30,
+"count": 75,
+"keys_sha256": "826d2a7e7bdb02b9189e4dff1e4b2267ba24474a8924d85bed2da8bc9d621613",
+"row": "x+2 * x^2+3x+4 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 42,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+3x+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 2,
+"count": 45,
+"keys_sha256": "56ae86adf73586a2b1bedf9618299f5fdb87413a6a07bbd79d522cbd77b51bfa",
+"row": "x+2 * x^2+2x+4 * x^2+2x+4 | classes 0,0"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "1141d6965a52b324fe90da94c2fe72107b80c0fce5f17aadccdde2be08f32738",
+"row": "x+2 * x^2+2x+4 * x^2+1x+4 | classes 0,0,0"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "1141d6965a52b324fe90da94c2fe72107b80c0fce5f17aadccdde2be08f32738",
+"row": "x+2 * x^2+2x+4 * x^2+1x+4 | classes 0,0,1"
+},
+{
+"N": 8,
+"count": 146,
+"keys_sha256": "62b02f9a853436524d56351d63eebfe5a9384fad1e122fc9ce28b613d5165d06",
+"row": "x+2 * x^2+2x+4 * x^2+4 | classes 0,0,0"
+},
+{
+"N": 30,
+"count": 45,
+"keys_sha256": "6b7d112139b8dc0864baf8bf90163b189b4ae3aa2b793d374057de9ce5806d22",
+"row": "x+2 * x^2+2x+4 * x^2-1x+4 | classes 0,0,0"
+},
+{
+"N": 30,
+"count": 45,
+"keys_sha256": "7aefe7a11726cad431c611f6bc7d1f74d324b341ee1a7c671da95561addfc654",
+"row": "x+2 * x^2+2x+4 * x^2-1x+4 | classes 0,0,1"
+},
+{
+"N": 24,
+"count": 972,
+"keys_sha256": "2cfb8f8f4962e1857b5909dba4c7287c2701d549a20b5f442d1db44617bf9555",
+"row": "x+2 * x^2+2x+4 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 70,
+"count": 175,
+"keys_sha256": "361a8350757c24a8db4dcab5046d3acb3e9e4e6ea3ea583cf44235417f85ed07",
+"row": "x+2 * x^2+2x+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+1x+4 * x^2+1x+4 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+1x+4 * x^2+1x+4 | classes 0,1"
+},
+{
+"N": 12,
+"count": 6,
+"keys_sha256": "1e7c0785220532708073c92e72d8b550d0783bc1bfe4c4d2e4ece76b3f980803",
+"row": "x+2 * x^2+1x+4 * x^2+4 | classes 0,0,0"
+},
+{
+"N": 12,
+"count": 6,
+"keys_sha256": "1e7c0785220532708073c92e72d8b550d0783bc1bfe4c4d2e4ece76b3f980803",
+"row": "x+2 * x^2+1x+4 * x^2+4 | classes 0,1,0"
+},
+{
+"N": 30,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+1x+4 * x^2-1x+4 | classes 0,0,0"
+},
+{
+"N": 30,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+1x+4 * x^2-1x+4 | classes 0,0,1"
+},
+{
+"N": 30,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+1x+4 * x^2-1x+4 | classes 0,1,0"
+},
+{
+"N": 30,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+1x+4 * x^2-1x+4 | classes 0,1,1"
+},
+{
+"N": 18,
+"count": 81,
+"keys_sha256": "4d0fa237aaa2337680c6abf6faf853d682aba0ea6b95886044709f74abf239e9",
+"row": "x+2 * x^2+1x+4 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 18,
+"count": 81,
+"keys_sha256": "fc3bdc1c10c7eef489bc084e6b792075096af7f86a86cd07f246a6d000b626bb",
+"row": "x+2 * x^2+1x+4 * x^2-2x+4 | classes 0,1,0"
+},
+{
+"N": 84,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+1x+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 84,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2+1x+4 * x^2-3x+4 | classes 0,1,0"
+},
+{
+"N": 4,
+"count": 156,
+"keys_sha256": "9286f2869595d1a1c9e53a2eef034192579a0874728b8e55c618c3438c68d4f9",
+"row": "x+2 * x^2+4 * x^2+4 | classes 0,0"
+},
+{
+"N": 20,
+"count": 10,
+"keys_sha256": "bbad1be9c7b5ee4423ddfc80780e8076ded374a72b5b44519b5642697d53346d",
+"row": "x+2 * x^2+4 * x^2-1x+4 | classes 0,0,0"
+},
+{
+"N": 20,
+"count": 10,
+"keys_sha256": "3c054a14b5724c2db7da4b1646d8cce91da0741165acdc1c070de08a62eee181",
+"row": "x+2 * x^2+4 * x^2-1x+4 | classes 0,0,1"
+},
+{
+"N": 24,
+"count": 438,
+"keys_sha256": "c8361a55aa8e51e7b8f938ce0789edf5ef1d62d383f9383aef1f4eec3245b9b9",
+"row": "x+2 * x^2+4 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 84,
+"count": 126,
+"keys_sha256": "c29e5a9d3a03d0b18f1f49c86b348f3555df22b46e0a38dcb56b296df974e555",
+"row": "x+2 * x^2+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2-1x+4 * x^2-1x+4 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2-1x+4 * x^2-1x+4 | classes 0,1"
+},
+{
+"N": 30,
+"count": 15,
+"keys_sha256": "55efbdae5adabcc4083a8345daa8b0b1a41d1a52400009ae375eb7d9b539cbcb",
+"row": "x+2 * x^2-1x+4 * x^2-2x+4 | classes 0,0,0"
+},
+{
+"N": 30,
+"count": 15,
+"keys_sha256": "8a03d61e0d8f43afbf01b7fd83a31db9fac1430b43e6747aefb624ec5e8ae71d",
+"row": "x+2 * x^2-1x+4 * x^2-2x+4 | classes 0,1,0"
+},
+{
+"N": 70,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2-1x+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 70,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2-1x+4 * x^2-3x+4 | classes 0,1,0"
+},
+{
+"N": 6,
+"count": 405,
+"keys_sha256": "7788a23a3652e36a03d0429711d5ac3e65e1ad99e18ec824a46b29f089151977",
+"row": "x+2 * x^2-2x+4 * x^2-2x+4 | classes 0,0"
+},
+{
+"N": 42,
+"count": 21,
+"keys_sha256": "d88dd526a8924700b87c452b5abfe14bf64d9020530a7b5369007c2c7807af94",
+"row": "x+2 * x^2-2x+4 * x^2-3x+4 | classes 0,0,0"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^2-3x+4 * x^2-3x+4 | classes 0,0"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+5x^3+13x^2+20x+16 | classes 0,0"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+4x^3+9x^2+16x+16 | classes 0,0"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+4x^3+9x^2+16x+16 | classes 0,1"
+},
+{
+"N": 2,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x+2 * x^4+4x^3+10x^2+16x+16 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+3x^3+5x^2+12x+16 | classes 0,0"
+},
+{
+"N": 2,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x+2 * x^4+3x^3+6x^2+12x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+3x^3+7x^2+12x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+3x^3+7x^2+12x+16 | classes 0,1"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+3x^3+9x^2+12x+16 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+3x^3+9x^2+12x+16 | classes 0,1"
+},
+{
+"N": 2,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+2x^3+1x^2+8x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 5,
+"keys_sha256": "03b33e024c50ea7ff72e08ef1f7df50028f298dfca627943151b27fe48e7be14",
+"row": "x+2 * x^4+2x^3+2x^2+8x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+2x^3+3x^2+8x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+2x^3+3x^2+8x+16 | classes 0,1"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+2x^3+3x^2+8x+16 | classes 0,2"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+2x^3+3x^2+8x+16 | classes 0,3"
+},
+{
+"N": 4,
+"count": 105,
+"keys_sha256": "ccf2cbeb8e4595b7908524d449478c87ddc4a0e573d94726a2ebb8199dfdffa4",
+"row": "x+2 * x^4+2x^3+4x^2+8x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "c6f0556c0b0743b0811abe94ef4ecd5b30b542dbea2c4222ea47c2dfbdd09283",
+"row": "x+2 * x^4+2x^3+6x^2+8x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "33f09daf0d573f6aa631356b86b4571649f502e89702854f5de7318a78a08f66",
+"row": "x+2 * x^4+2x^3+6x^2+8x+16 | classes 0,1"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+2x^3+7x^2+8x+16 | classes 0,0"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+2x^3+7x^2+8x+16 | classes 0,1"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+2x^3+7x^2+8x+16 | classes 0,2"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+2x^3+7x^2+8x+16 | classes 0,3"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3-3x^2+4x+16 | classes 0,0"
+},
+{
+"N": 2,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x+2 * x^4+1x^3-2x^2+4x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3-1x^2+4x+16 | classes 0,0"
+},
+{
+"N": 3,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3-1x^2+4x+16 | classes 0,1"
+},
+{
+"N": 4,
+"count": 2,
+"keys_sha256": "c2c0389aae25ef3456cf5000e1b2bd35a6f580ae9a6cd4a2f96a9b86d97254fb",
+"row": "x+2 * x^4+1x^3+0x^2+4x+16 | classes 0,0"
+},
+{
+"N": 4,
+"count": 2,
+"keys_sha256": "c2c0389aae25ef3456cf5000e1b2bd35a6f580ae9a6cd4a2f96a9b86d97254fb",
+"row": "x+2 * x^4+1x^3+0x^2+4x+16 | classes 0,1"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3+1x^2+4x+16 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3+1x^2+4x+16 | classes 0,1"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3+3x^2+4x+16 | classes 0,0"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3+3x^2+4x+16 | classes 0,1"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3+3x^2+4x+16 | classes 0,2"
+},
+{
+"N": 7,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3+3x^2+4x+16 | classes 0,3"
+},
+{
+"N": 8,
+"count": 12,
+"keys_sha256": "c6ba8665e16a1f00b00200eef08817b7585ec5b56f222d391131ce1554a71303",
+"row": "x+2 * x^4+1x^3+4x^2+4x+16 | classes 0,0"
+},
+{
+"N": 9,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3+5x^2+4x+16 | classes 0,0"
+},
+{
+"N": 11,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3+7x^2+4x+16 | classes 0,0"
+},
+{
+"N": 11,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+1x^3+7x^2+4x+16 | classes 0,1"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3-7x^2+0x+16 | classes 0,0"
+},
+{
+"N": 1,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3-7x^2+0x+16 | classes 0,1"
+},
+{
+"N": 2,
+"count": 1,
+"keys_sha256": "4f3f006584c0d13038bc0adb3c176b54a4b9473f40d0363f6600d8ed2c8fca73",
+"row": "x+2 * x^4+0x^3-6x^2+0x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3-5x^2+0x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3-5x^2+0x+16 | classes 0,1"
+},
+{
+"N": 4,
+"count": 93,
+"keys_sha256": "43bad60ba49a035d607d4f72d898b549af8cb34f3467930f7cfa3b31bf9b4b96",
+"row": "x+2 * x^4+0x^3-4x^2+0x+16 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3-3x^2+0x+16 | classes 0,0"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3-3x^2+0x+16 | classes 0,1"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3-3x^2+0x+16 | classes 0,2"
+},
+{
+"N": 5,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3-3x^2+0x+16 | classes 0,3"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "c6f0556c0b0743b0811abe94ef4ecd5b30b542dbea2c4222ea47c2dfbdd09283",
+"row": "x+2 * x^4+0x^3-2x^2+0x+16 | classes 0,0"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "0b00fa5761e58bee4e51e43f9467ff4d8a9d75705ab10a105c49aa42857d74fe",
+"row": "x+2 * x^4+0x^3-2x^2+0x+16 | classes 0,1"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "ac26b405ada9a6d4c93d3d291816917b918a99d3365601c999543abd44c4fb77",
+"row": "x+2 * x^4+0x^3-2x^2+0x+16 | classes 0,2"
+},
+{
+"N": 6,
+"count": 3,
+"keys_sha256": "30cd92d54ec03118c06c24341c8606abb64c0c1ab03eef029dd2dc4a008f8e58",
+"row": "x+2 * x^4+0x^3-2x^2+0x+16 | classes 0,3"
+},
+{
+"N": 8,
+"count": 166,
+"keys_sha256": "58a7ab83659e2344700ad1e9a53d6afb4a351ee4c2ac06e9aeca11ae92750db2",
+"row": "x+2 * x^4+0x^3+0x^2+0x+16 | classes 0,0"
+},
+{
+"N": 9,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3+1x^2+0x+16 | classes 0,0"
+},
+{
+"N": 10,
+"count": 5,
+"keys_sha256": "922f6197fa17b9a32e8d4f1ced70e2ce17cd073d9c695dbfad7e227593e23184",
+"row": "x+2 * x^4+0x^3+2x^2+0x+16 | classes 0,0"
+},
+{
+"N": 10,
+"count": 5,
+"keys_sha256": "37e87bdb26c53d61fb1dd8b3edff73e218bdb6377b085d3f1cf7960dc4cc7287",
+"row": "x+2 * x^4+0x^3+2x^2+0x+16 | classes 0,1"
+},
+{
+"N": 22,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3+3x^2+0x+16 | classes 0,0"
+},
+{
+"N": 22,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3+3x^2+0x+16 | classes 0,1"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3+5x^2+0x+16 | classes 0,0"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3+5x^2+0x+16 | classes 0,1"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3+5x^2+0x+16 | classes 0,2"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4+0x^3+5x^2+0x+16 | classes 0,3"
+},
+{
+"N": 14,
+"count": 7,
+"keys_sha256": "5b4e92143c2866d85b984cfeb9ade3a21be8550542e4ae021e0385a746d8e838",
+"row": "x+2 * x^4+0x^3+6x^2+0x+16 | classes 0,0"
+},
+{
+"N": 14,
+"count": 7,
+"keys_sha256": "5b780bca110fed678d4873efc8fe384b013fde0e48d79a13e01f9881541cd94a",
+"row": "x+2 * x^4+0x^3+6x^2+0x+16 | classes 0,1"
+},
+{
+"N": 9,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3-3x^2-4x+16 | classes 0,0"
+},
+{
+"N": 10,
+"count": 5,
+"keys_sha256": "fd8b01dd7e78385b5bea5db9f3b8e4abbababee6e67e04022586c41d0c16cf8a",
+"row": "x+2 * x^4-1x^3-2x^2-4x+16 | classes 0,0"
+},
+{
+"N": 11,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3-1x^2-4x+16 | classes 0,0"
+},
+{
+"N": 11,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3-1x^2-4x+16 | classes 0,1"
+},
+{
+"N": 12,
+"count": 6,
+"keys_sha256": "ec5be60a9eab376d5ddb7cfb27b0315d86f760ff008b9fdc9be3b88d87638a58",
+"row": "x+2 * x^4-1x^3+0x^2-4x+16 | classes 0,0"
+},
+{
+"N": 12,
+"count": 6,
+"keys_sha256": "df2947e822c4805c50e0c6f3657145873d4a9beb17b55c067e5be610f9336632",
+"row": "x+2 * x^4-1x^3+0x^2-4x+16 | classes 0,1"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3+1x^2-4x+16 | classes 0,0"
+},
+{
+"N": 13,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3+1x^2-4x+16 | classes 0,1"
+},
+{
+"N": 15,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3+3x^2-4x+16 | classes 0,0"
+},
+{
+"N": 15,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3+3x^2-4x+16 | classes 0,1"
+},
+{
+"N": 15,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3+3x^2-4x+16 | classes 0,2"
+},
+{
+"N": 15,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3+3x^2-4x+16 | classes 0,3"
+},
+{
+"N": 16,
+"count": 24,
+"keys_sha256": "3a75ad8e82255d71dd0582a49a9ea2a5c35160d41e7ef1b6a423b2ffd19fe4a2",
+"row": "x+2 * x^4-1x^3+4x^2-4x+16 | classes 0,0"
+},
+{
+"N": 51,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3+5x^2-4x+16 | classes 0,0"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3+7x^2-4x+16 | classes 0,0"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-1x^3+7x^2-4x+16 | classes 0,1"
+},
+{
+"N": 34,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-2x^3+1x^2-8x+16 | classes 0,0"
+},
+{
+"N": 18,
+"count": 45,
+"keys_sha256": "38ddbf45997287e0a0245cf0b31cd84ca7515fbb9961e9a72852308bd8a5c61a",
+"row": "x+2 * x^4-2x^3+2x^2-8x+16 | classes 0,0"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-2x^3+3x^2-8x+16 | classes 0,0"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-2x^3+3x^2-8x+16 | classes 0,1"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-2x^3+3x^2-8x+16 | classes 0,2"
+},
+{
+"N": 19,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-2x^3+3x^2-8x+16 | classes 0,3"
+},
+{
+"N": 20,
+"count": 525,
+"keys_sha256": "db1c5af1c0aebbb42457277f31959ac79ce014fde5c6b9b83d3365b3a23f8201",
+"row": "x+2 * x^4-2x^3+4x^2-8x+16 | classes 0,0"
+},
+{
+"N": 22,
+"count": 11,
+"keys_sha256": "7a809d467e90c0f9ae7eb501bfbc5af2ba2786dc535285dafe0b239ab284491e",
+"row": "x+2 * x^4-2x^3+6x^2-8x+16 | classes 0,0"
+},
+{
+"N": 22,
+"count": 11,
+"keys_sha256": "7f2345164ce7bb4ee26a74dfccf172f8f12acb06a8797f2b93c545c66405c4b4",
+"row": "x+2 * x^4-2x^3+6x^2-8x+16 | classes 0,1"
+},
+{
+"N": 23,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-2x^3+7x^2-8x+16 | classes 0,0"
+},
+{
+"N": 23,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-2x^3+7x^2-8x+16 | classes 0,1"
+},
+{
+"N": 23,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-2x^3+7x^2-8x+16 | classes 0,2"
+},
+{
+"N": 23,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-2x^3+7x^2-8x+16 | classes 0,3"
+},
+{
+"N": 25,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-3x^3+5x^2-12x+16 | classes 0,0"
+},
+{
+"N": 26,
+"count": 13,
+"keys_sha256": "28b1b04459bd420037faea8fabed0400f3cdd9074305d8054630b1846f449d58",
+"row": "x+2 * x^4-3x^3+6x^2-12x+16 | classes 0,0"
+},
+{
+"N": 27,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-3x^3+7x^2-12x+16 | classes 0,0"
+},
+{
+"N": 27,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-3x^3+7x^2-12x+16 | classes 0,1"
+},
+{
+"N": 29,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-3x^3+9x^2-12x+16 | classes 0,0"
+},
+{
+"N": 29,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-3x^3+9x^2-12x+16 | classes 0,1"
+},
+{
+"N": 33,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-4x^3+9x^2-16x+16 | classes 0,0"
+},
+{
+"N": 33,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-4x^3+9x^2-16x+16 | classes 0,1"
+},
+{
+"N": 34,
+"count": 17,
+"keys_sha256": "ff33556b098da772e0bcbe3c350b6a4ce206bad3bcbe64ba64412515037de8f4",
+"row": "x+2 * x^4-4x^3+10x^2-16x+16 | classes 0,0"
+},
+{
+"N": 41,
+"count": 0,
+"keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+"row": "x+2 * x^4-5x^3+13x^2-20x+16 | classes 0,0"
+}
+],
+"source_file": "KEYS5_rank5.json",
+"source_sha256": "da2a15287b6fc5ada2894d865cc431bef07e51923fdb6ba6f7045c3e022f26fb",
+"total": 23368
+}

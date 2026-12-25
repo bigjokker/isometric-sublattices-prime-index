@@ -1,0 +1,60 @@
+{
+ "name": "NEG_rank5_h3_odd_label",
+ "kind": "pair",
+ "note": "a.b odd: not an even characteristic; claim of validity must be rejected",
+ "G": [
+  [
+   16,
+   4,
+   10,
+   10,
+   0
+  ],
+  [
+   4,
+   4,
+   1,
+   4,
+   -1
+  ],
+  [
+   10,
+   1,
+   14,
+   2,
+   4
+  ],
+  [
+   10,
+   4,
+   2,
+   14,
+   -4
+  ],
+  [
+   0,
+   -1,
+   4,
+   -4,
+   3
+  ]
+ ],
+ "a": [
+  0,
+  0,
+  0,
+  1,
+  0
+ ],
+ "b": [
+  0,
+  1,
+  0,
+  1,
+  0
+ ],
+ "expect": {
+  "valid_label": true
+ },
+ "expect_fail": true
+}

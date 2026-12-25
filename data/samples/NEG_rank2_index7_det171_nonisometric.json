@@ -1,0 +1,31 @@
+{
+ "name": "NEG_rank2_index7_det171_nonisometric",
+ "kind": "sublattices_mod_k",
+ "note": "rows 14 and 10: claimed isometric and nonconjugate; the sublattices are not isometric, so the nonzero-count demand must reject it (a nonconjugacy-only test would accept)",
+ "G": [
+  [
+   10,
+   3
+  ],
+  [
+   3,
+   18
+  ]
+ ],
+ "k": 7,
+ "rows": [
+  [
+   1,
+   4
+  ],
+  [
+   1,
+   0
+  ]
+ ],
+ "expect": {
+  "iso_K1_to_K2": 2,
+  "conjugate_under_Aut": false
+ },
+ "expect_fail": true
+}

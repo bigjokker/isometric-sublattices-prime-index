@@ -1,0 +1,60 @@
+{
+ "name": "NEG_rank5_h3_wrong_mark",
+ "kind": "pair",
+ "note": "deliberately wrong mark a=01010 with the claim L3: must be rejected",
+ "G": [
+  [
+   16,
+   4,
+   10,
+   10,
+   0
+  ],
+  [
+   4,
+   4,
+   1,
+   4,
+   -1
+  ],
+  [
+   10,
+   1,
+   14,
+   2,
+   4
+  ],
+  [
+   10,
+   4,
+   2,
+   14,
+   -4
+  ],
+  [
+   0,
+   -1,
+   4,
+   -4,
+   3
+  ]
+ ],
+ "a": [
+  0,
+  1,
+  0,
+  1,
+  0
+ ],
+ "b": [
+  0,
+  1,
+  0,
+  1,
+  0
+ ],
+ "expect": {
+  "level": "L3"
+ },
+ "expect_fail": true
+}

@@ -1,0 +1,82 @@
+{
+ "G": [
+  [
+   3,
+   -1,
+   -1,
+   -1
+  ],
+  [
+   -1,
+   3,
+   0,
+   0
+  ],
+  [
+   -1,
+   0,
+   4,
+   0
+  ],
+  [
+   -1,
+   0,
+   0,
+   5
+  ]
+ ],
+ "expect": {
+  "aut_G": 2,
+  "conjugate_under_Aut": false,
+  "det_G": "133",
+  "distinct": true,
+  "index_K1": "3",
+  "index_K2": "3",
+  "iso_K1_to_K2": 2,
+  "witness_is_isometry_K1_to_K2": true
+ },
+ "k": 3,
+ "kind": "sublattices_mod_k",
+ "name": "rank4_index3_det133",
+ "note": "Least integral rank-four failure at index three (det 133).",
+ "rows": [
+  [
+   0,
+   1,
+   2,
+   0
+  ],
+  [
+   1,
+   0,
+   2,
+   2
+  ]
+ ],
+ "witness": [
+  [
+   0,
+   0,
+   -1,
+   1
+  ],
+  [
+   1,
+   "-1/3",
+   "-2/3",
+   0
+  ],
+  [
+   0,
+   "-1/3",
+   "1/3",
+   1
+  ],
+  [
+   0,
+   "-2/3",
+   "-1/3",
+   0
+  ]
+ ]
+}

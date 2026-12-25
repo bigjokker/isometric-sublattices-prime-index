@@ -1,0 +1,71 @@
+{
+ "name": "rank5_det400_level3",
+ "kind": "pair",
+ "note": "least rank-five Level 3 parent (Gaussian mechanism), det 400",
+ "G": [
+  [
+   3,
+   0,
+   -1,
+   2,
+   2
+  ],
+  [
+   0,
+   8,
+   -4,
+   -2,
+   0
+  ],
+  [
+   -1,
+   -4,
+   5,
+   0,
+   0
+  ],
+  [
+   2,
+   -2,
+   0,
+   5,
+   0
+  ],
+  [
+   2,
+   0,
+   0,
+   0,
+   4
+  ]
+ ],
+ "a": [
+  0,
+  1,
+  0,
+  0,
+  1
+ ],
+ "b": [
+  1,
+  1,
+  0,
+  0,
+  1
+ ],
+ "aut": [
+  "P",
+  "C"
+ ],
+ "expect": {
+  "det_P": "400",
+  "valid_label": true,
+  "level": "L3",
+  "iso_C_to_F": 2,
+  "exchanges": 0,
+  "fixing_I": 0,
+  "moving_I": 2,
+  "aut_C": 2,
+  "aut_P": 8
+ }
+}

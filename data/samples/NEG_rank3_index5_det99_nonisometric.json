@@ -1,0 +1,40 @@
+{
+ "name": "NEG_rank3_index5_det99_nonisometric",
+ "kind": "sublattices_mod_k",
+ "note": "rows 142 and 100: not isometric; must be rejected",
+ "G": [
+  [
+   3,
+   0,
+   1
+  ],
+  [
+   0,
+   6,
+   -1
+  ],
+  [
+   1,
+   -1,
+   6
+  ]
+ ],
+ "k": 5,
+ "rows": [
+  [
+   1,
+   4,
+   2
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "expect": {
+  "iso_K1_to_K2": 2,
+  "conjugate_under_Aut": false
+ },
+ "expect_fail": true
+}

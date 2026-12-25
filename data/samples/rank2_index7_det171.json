@@ -1,0 +1,35 @@
+{
+ "name": "rank2_index7_det171",
+ "kind": "sublattices_mod_k",
+ "note": "least integral binary failure at index 7 (form [5,3,9])",
+ "G": [
+  [
+   10,
+   3
+  ],
+  [
+   3,
+   18
+  ]
+ ],
+ "k": 7,
+ "rows": [
+  [
+   1,
+   4
+  ],
+  [
+   1,
+   5
+  ]
+ ],
+ "expect": {
+  "det_G": "171",
+  "index_K1": "7",
+  "index_K2": "7",
+  "distinct": true,
+  "aut_G": 2,
+  "iso_K1_to_K2": 2,
+  "conjugate_under_Aut": false
+ }
+}

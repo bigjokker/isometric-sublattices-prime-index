@@ -1,0 +1,31 @@
+{
+ "about": "Published inputs of the Level 4 checks. They are not part of this tree; a reader supplies them. Identification is a HASH step and proves no mathematics.",
+ "index_two": {
+  "option": "--index-two",
+  "title": "Four-dimensional lattices with a common index-two sublattice and equal theta series",
+  "version": "2026-11-30",
+  "file_name": "rank4-index-two-2026-11-30.zip",
+  "size": 982639,
+  "md5": "c5eaf32ec3292e26e3bbbc61dc957854",
+  "sha256": "9bfaab50c14969e01298a04bfed0d7c62d587d1b78d5eb384388b7889ca72bc3",
+  "doi_version": "10.5281/zenodo.24702442",
+  "doi_concept": "10.5281/zenodo.24702441",
+  "github": {"repository": "https://github.com/bigjokker/rank4-index-two", "tag": "v2026-11-30", "commit": "29db760ed648128ae5db42b99b0ace7806f059d9"},
+  "inner": {"top_folder": "rank4-index-two", "members": 218, "edition_folder": "rank4-index-two/edition/", "edition_SHA256SUMS_sha256": "d31f697672b37b115b02dad086c6bab534bdcb546716fd78dc1ccb337dc1b61d"},
+  "replay_packages": {"pycddlib": "3.0.2", "numpy": "2.2.6", "sympy": "1.14.0", "mpmath": "1.3.0", "python-flint": "0.9.0"}
+ },
+ "lattice_theta": {
+  "option": "--lattice-theta",
+  "release": "lattice-theta 1.2.0",
+  "doi_version": "10.5281/zenodo.23547917",
+  "repository": "https://github.com/bigjokker/lattice-theta",
+  "tag": "v1.2.0",
+  "commit": "d4ca4e370b3af8a233983e280bd0c6b1e67eb9a9",
+  "tree": "8bbde9ea75cfee3cb6edbd751e8c5bf7bf321880",
+  "files": 566,
+  "content_manifest": "lattice-theta-1.2.0-content.json",
+  "content_manifest_sha256": "19d8223823064837890110e711353b15f99763d3c07d09ecc868bf9573e88a2b",
+  "deposited_file": {"name": "lattice-theta-v1.2.0.zip", "size": 63779390, "md5": "ff7a4d9bccb8c0809b8896b1a571898e", "sha256": "e1889985d7fb289293b2cb4805f880bd813ae22ad077ef2174ec34064348f23e"},
+  "acceptance": "by content: after removing one common top folder the archive holds exactly the 566 manifest paths with their SHA-256 digests, and the Git tree recomputed from the bytes is the tagged tree; the container itself may differ from the deposited file"
+ }
+}
